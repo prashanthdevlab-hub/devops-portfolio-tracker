@@ -86,6 +86,27 @@
         </div>
       </div>
 
+      <div class="card daily-card" style="margin-bottom: 24px">
+        <div class="section-header" style="margin: 0 0 14px">
+          <div>
+            <h2 style="font-size: 1.05rem">Daily Learning Percentage</h2>
+            <p class="section-sub" id="daily-subtitle">Showing live progress for your latest active study day.</p>
+          </div>
+          <label class="goal-control" for="daily-goal-input">
+            <span>Daily target:</span>
+            <input class="goal-input" type="number" id="daily-goal-input" min="1" max="50" value="10" />
+            <span>items/day</span>
+          </label>
+        </div>
+
+        <div class="daily-meters" id="daily-meters"></div>
+
+        <div style="margin-top: 18px">
+          <h3 style="font-size: 0.9rem; margin-bottom: 8px">Day-by-Day Log (%)</h3>
+          <div id="daily-history"></div>
+        </div>
+      </div>
+
       <div class="two-col">
         <div class="card">
           <h3>Hands-On Practice (Session 1 · 2026-12-29)</h3>
@@ -121,10 +142,11 @@
       <div class="card" style="margin-top: 22px">
         <h3>Add Check-In / Session Log</h3>
         <form id="log-form">
-          <div class="form-grid">
+          <div class="form-grid-4">
             <input class="form-input" type="date" id="log-date" required />
             <input class="form-input" type="text" id="log-title" placeholder="Topic (e.g., Linux Session 2 — Permissions & grep)" required />
             <input class="form-input" type="text" id="log-score" placeholder="Quiz (e.g., 10/10)" />
+            <input class="form-input" type="number" min="0" max="100" id="log-learned-count" placeholder="Items learned" />
           </div>
           <textarea class="form-textarea" id="log-summary" placeholder="What clicked, what you built in WSL Ubuntu, and what to review next..." required></textarea>
           <button class="btn btn-primary btn-sm" type="submit">Save Check-In</button>

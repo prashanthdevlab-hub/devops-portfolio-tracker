@@ -6,11 +6,22 @@
 
   const defaultState = {
     theme: "dark",
+    dailyGoal: DATA.metrics.dailyGoal || 10,
     tasks: {},
+    taskDates: {},
     commandStatus: {},
+    commandDates: {},
     logs: [],
     openStages: { "stage-1": true }
   };
+
+  function todayISO() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
 
   function loadState() {
     try {
@@ -19,8 +30,11 @@
       const parsed = JSON.parse(raw);
       return {
         theme: parsed.theme === "light" ? "light" : "dark",
+        dailyGoal: Number(parsed.dailyGoal) > 0 ? Math.min(50, Number(parsed.dailyGoal)) : defaultState.dailyGoal,
         tasks: parsed.tasks || {},
+        taskDates: parsed.taskDates || {},
         commandStatus: parsed.commandStatus || {},
+        commandDates: parsed.commandDates || {},
         logs: Array.isArray(parsed.logs) ? parsed.logs : [],
         openStages: parsed.openStages || { "stage-1": true }
       };
@@ -60,6 +74,73 @@
 
   function getCmdStatus(cmd) {
     return state.commandStatus[cmd.id] || cmd.status;
+  }
+
+  function getCmdLearnedDate(cmd) {
+    if (getCmdStatus(cmd) !== "learned") return null;
+    if (cmd.id in state.commandDates) return state.commandDates[cmd.id];
+    return cmd.learnedDate || DATA.metrics.startedDate;
+  }
+
+  function parseQuizPct(label) {
+    if (!label) return null;
+    const m = String(label).match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);
+    if (!m) return null;
+    const num = Number(m[1]);
+    const den = Number(m[2]);
+    if (!den || den <= 0) return null;
+    return { num, den, pct: Math.round((num / den) * 100) };
+  }
+
+  function computeDailyBreakdown() {
+    const map = {};
+    const ensure = (date) => {
+      if (!map[date]) map[date] = { date, cmds: 0, tasks: 0, logItems: 0, quiz: null };
+      return map[date];
+    };
+
+    DATA.commands.forEach((c) => {
+      const d = getCmdLearnedDate(c);
+      if (d) ensure(d).cmds += 1;
+    });
+
+    DATA.roadmap.forEach((stage) => {
+      stage.tasks.forEach((t) => {
+        const checked = t.id in state.tasks ? state.tasks[t.id] : t.done;
+        if (checked) {
+          const d = state.taskDates[t.id] || DATA.metrics.startedDate;
+          ensure(d).tasks += 1;
+        }
+      });
+    });
+
+    getAllLogs().forEach((l) => {
+      if (!l.date) return;
+      const entry = ensure(l.date);
+      if (Number(l.learnedCount) > 0) entry.logItems += Number(l.learnedCount);
+      const q = parseQuizPct(l.score);
+      if (q && !entry.quiz) entry.quiz = q;
+    });
+
+    const totalCmdPool = DATA.commands.length;
+    const goal = Math.max(1, Number(state.dailyGoal) || 10);
+
+    return Object.values(map)
+      .map((entry) => {
+        const itemsLearned = Math.max(entry.cmds + entry.tasks, entry.logItems);
+        const goalPctRaw = Math.round((itemsLearned / goal) * 100);
+        const poolPct = totalCmdPool ? Math.round((entry.cmds / totalCmdPool) * 100) : 0;
+        return {
+          ...entry,
+          itemsLearned,
+          goal,
+          goalPctRaw,
+          goalPctBar: Math.min(100, goalPctRaw),
+          poolPct,
+          totalCmdPool
+        };
+      })
+      .sort((a, b) => b.date.localeCompare(a.date));
   }
 
   function getAllLogs() {
@@ -107,18 +188,82 @@
 
   function renderStats() {
     const p = computeProgress();
+    const quizInfo = parseQuizPct(DATA.metrics.latestQuizLabel);
     document.getElementById("stat-roadmap-pct").textContent = p.pct + "%";
     document.getElementById("stat-roadmap-bar").style.width = p.pct + "%";
     document.getElementById("stat-roadmap-count").textContent = `${p.done} / ${p.total} tasks complete`;
     document.getElementById("stat-cmd-learned").textContent = String(p.learnedCmds);
+    document.getElementById("stat-cmd-sub").textContent = `${Math.round((p.learnedCmds / DATA.commands.length) * 100)}% of Stage 1A pool (${p.learnedCmds} / ${DATA.commands.length})`;
     document.getElementById("stat-cmd-review").textContent = String(p.reviewCmds);
-    document.getElementById("stat-quiz-score").textContent = DATA.metrics.latestQuizLabel;
+    document.getElementById("stat-quiz-score").textContent = quizInfo ? `${DATA.metrics.latestQuizLabel} (${quizInfo.pct}%)` : DATA.metrics.latestQuizLabel;
     document.getElementById("stat-quiz-note").textContent = DATA.metrics.latestQuizNote;
 
     const nextEl = document.getElementById("overview-next");
     nextEl.innerHTML = p.nextCmds.length
       ? p.nextCmds.map((c) => `<span class="tag mono">${esc(c.cmd)}</span>`).join("")
       : `<span class="badge badge-learned">All queued commands learned!</span>`;
+
+    renderDailyProgress();
+  }
+
+  function renderDailyProgress() {
+    const days = computeDailyBreakdown();
+    const today = todayISO();
+    const activeDay = days.find((d) => d.date === today) || days[0];
+    const goalInput = document.getElementById("daily-goal-input");
+    if (goalInput && document.activeElement !== goalInput) {
+      goalInput.value = String(state.dailyGoal);
+    }
+
+    if (!activeDay) return;
+
+    const dayLabel = activeDay.date === today ? `Today (${activeDay.date})` : `Latest study day (${activeDay.date})`;
+    document.getElementById("daily-subtitle").textContent = `${dayLabel} · Updates live as you mark commands learned, check off roadmap tasks, or log sessions.`;
+
+    const quizPct = activeDay.quiz ? activeDay.quiz.pct : 0;
+    const quizDetail = activeDay.quiz ? `${activeDay.quiz.num} / ${activeDay.quiz.den} (quiz score)` : "No quiz logged for this day";
+
+    document.getElementById("daily-meters").innerHTML = `
+      <div class="meter-box">
+        <div class="meter-head">
+          <span>Daily Target</span>
+          <span class="meter-pct ${activeDay.goalPctRaw >= 100 ? "green" : ""}">${activeDay.goalPctRaw}%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill ${activeDay.goalPctRaw >= 100 ? "green" : ""}" style="width:${activeDay.goalPctBar}%"></div></div>
+        <div class="meter-detail">${activeDay.itemsLearned} / ${activeDay.goal} items learned on ${esc(activeDay.date)}</div>
+      </div>
+      <div class="meter-box">
+        <div class="meter-head">
+          <span>Stage 1A Command Pool</span>
+          <span class="meter-pct">${activeDay.poolPct}%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, activeDay.poolPct)}%"></div></div>
+        <div class="meter-detail">${activeDay.cmds} / ${activeDay.totalCmdPool} tracked commands mastered that day</div>
+      </div>
+      <div class="meter-box">
+        <div class="meter-head">
+          <span>Quiz Accuracy</span>
+          <span class="meter-pct ${quizPct >= 75 ? "green" : "amber"}">${activeDay.quiz ? quizPct + "%" : "—"}</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill ${quizPct >= 75 ? "green" : "amber"}" style="width:${quizPct}%"></div></div>
+        <div class="meter-detail">${esc(quizDetail)}</div>
+      </div>
+    `;
+
+    document.getElementById("daily-history").innerHTML = days
+      .map(
+        (d) => `
+      <div class="daily-bar-row">
+        <div class="mono" style="font-weight:600">${esc(d.date)}</div>
+        <div class="progress-track" style="margin-top:0">
+          <div class="progress-fill ${d.goalPctRaw >= 100 ? "green" : ""}" style="width:${d.goalPctBar}%"></div>
+        </div>
+        <div class="daily-bar-meta">
+          <strong>${d.goalPctRaw}%</strong> of goal (${d.itemsLearned}/${d.goal}) · ${d.poolPct}% cmds${d.quiz ? ` · Quiz ${d.quiz.pct}%` : ""}
+        </div>
+      </div>`
+      )
+      .join("");
   }
 
   function renderLogsInto(containerId, limit) {
@@ -367,14 +512,21 @@
 
   function exportMarkdown() {
     const p = computeProgress();
+    const days = computeDailyBreakdown();
+    const dailyLines = days.map(
+      (d) => `- **${d.date}:** **${d.goalPctRaw}%** of daily target (${d.itemsLearned}/${d.goal}) · **${d.poolPct}%** of Stage 1A commands (${d.cmds}/${d.totalCmdPool})${d.quiz ? ` · Quiz **${d.quiz.pct}%** (${d.quiz.num}/${d.quiz.den})` : ""}`
+    );
     const learned = DATA.commands.filter((c) => getCmdStatus(c) === "learned").map((c) => `- [x] \`${c.cmd}\` — ${c.desc}`);
     const review = DATA.commands.filter((c) => getCmdStatus(c) === "review").map((c) => `- [ ] \`${c.cmd}\` — ${c.desc}`);
     const next = DATA.commands.filter((c) => getCmdStatus(c) === "next").map((c) => `- [ ] \`${c.cmd}\` — ${c.desc}`);
     const md = [
-      `# DevOps Learning Snapshot (${new Date().toISOString().slice(0, 10)})`,
+      `# DevOps Learning Snapshot (${todayISO()})`,
       ``,
       `- Roadmap Progress: **${p.done} / ${p.total} (${p.pct}%)**`,
       `- Latest Quiz Score: **${DATA.metrics.latestQuizLabel}** (${DATA.metrics.latestQuizNote})`,
+      ``,
+      `## Daily Learning Percentage`,
+      ...dailyLines,
       ``,
       `## Completed / Learned Commands`,
       ...learned,
@@ -439,9 +591,22 @@
       const cb = e.target.closest("[data-task-id]");
       if (!cb) return;
       state.tasks[cb.dataset.taskId] = cb.checked;
+      if (cb.checked) {
+        state.taskDates[cb.dataset.taskId] = todayISO();
+      } else {
+        delete state.taskDates[cb.dataset.taskId];
+      }
       saveState();
       renderRoadmap();
       renderStats();
+    });
+
+    document.getElementById("daily-goal-input").addEventListener("change", (e) => {
+      const val = Math.max(1, Math.min(50, Math.round(Number(e.target.value) || 10)));
+      state.dailyGoal = val;
+      e.target.value = String(val);
+      saveState();
+      renderDailyProgress();
     });
 
     document.getElementById("btn-expand-all").addEventListener("click", () => {
@@ -468,14 +633,17 @@
       const date = document.getElementById("log-date").value;
       const title = document.getElementById("log-title").value.trim();
       const score = document.getElementById("log-score").value.trim();
+      const learnedCountRaw = document.getElementById("log-learned-count").value.trim();
+      const learnedCount = learnedCountRaw === "" ? 0 : Math.max(0, Number(learnedCountRaw) || 0);
       const summary = document.getElementById("log-summary").value.trim();
       if (!date || !title || !summary) return;
-      state.logs.unshift({ date, title, score, summary });
+      state.logs.unshift({ date, title, score, learnedCount, summary });
       saveState();
       e.target.reset();
-      document.getElementById("log-date").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("log-date").value = todayISO();
       renderLogsInto("tracker-logs");
       renderLogsInto("overview-logs", 3);
+      renderDailyProgress();
       showToast("Session check-in saved");
     });
 
@@ -504,6 +672,11 @@
         const cur = getCmdStatus(cmdObj);
         const nxt = order[(order.indexOf(cur) + 1) % order.length];
         state.commandStatus[id] = nxt;
+        if (nxt === "learned") {
+          state.commandDates[id] = todayISO();
+        } else {
+          state.commandDates[id] = null;
+        }
         saveState();
         renderCommands();
         renderStats();
@@ -534,6 +707,7 @@
       const q = DATA.quizQuestions.find((item) => item.id === qid);
       if (q && oidx === q.answer && q.reviewId) {
         state.commandStatus[q.reviewId] = "learned";
+        state.commandDates[q.reviewId] = todayISO();
         saveState();
         renderCommands();
         renderStats();
@@ -547,7 +721,7 @@
     });
   }
 
-  document.getElementById("log-date").value = new Date().toISOString().slice(0, 10);
+  document.getElementById("log-date").value = todayISO();
   applyTheme();
   renderOverview();
   renderRoadmap();

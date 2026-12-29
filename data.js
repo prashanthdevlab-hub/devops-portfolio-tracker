@@ -21,7 +21,8 @@ window.SITE_DATA = {
   metrics: {
     startedDate: "2026-12-29",
     latestQuizLabel: "9.5 / 12",
-    latestQuizNote: "Bonus skipped · Session 1"
+    latestQuizNote: "Bonus skipped · Session 1",
+    dailyGoal: 10
   },
 
   experience: [
@@ -234,15 +235,15 @@ window.SITE_DATA = {
   ],
 
   commands: [
-    { id: "cmd-pwd", cmd: "pwd", desc: "Show current working directory", category: "Navigation", status: "learned", note: "Solid — Session 1 (2026-12-29)" },
-    { id: "cmd-ls", cmd: "ls", desc: "List files and folders in the current directory", category: "Navigation", status: "learned", note: "Solid — Session 1 (2026-12-29)" },
-    { id: "cmd-lsltr", cmd: "ls -ltr", desc: "Detailed list (permissions, owner, size, timestamp), newest at bottom", category: "Navigation", status: "learned", note: "Keep a space after ls — Session 1" },
-    { id: "cmd-mkdir", cmd: "mkdir", desc: "Create directories", category: "Files", status: "learned", note: "Solid — Session 1 (2026-12-29)" },
-    { id: "cmd-rm", cmd: "rm", desc: "Delete files (no Recycle Bin!)", category: "Files", status: "learned", note: "Solid — Session 1 (2026-12-29)" },
-    { id: "cmd-rmr", cmd: "rm -r", desc: "Delete directories and contents recursively", category: "Files", status: "learned", note: "Always check pwd first — Session 1" },
-    { id: "cmd-nproc", cmd: "nproc", desc: "Show total CPU cores available (not currently used)", category: "System Info", status: "learned", note: "Solid — Session 1 (2026-12-29)" },
-    { id: "cmd-dfh", cmd: "df -h", desc: "Check disk space in human-readable format (GB/MB)", category: "System Info", status: "learned", note: "Solid — Session 1 (2026-12-29)" },
-    { id: "cmd-cat", cmd: "cat <filename>", desc: "Display file contents in the terminal", category: "Files", status: "learned", note: "Solid — Session 1 (2026-12-29)" },
+    { id: "cmd-pwd", cmd: "pwd", desc: "Show current working directory", category: "Navigation", status: "learned", learnedDate: "2026-12-29", note: "Solid — Session 1 (2026-12-29)" },
+    { id: "cmd-ls", cmd: "ls", desc: "List files and folders in the current directory", category: "Navigation", status: "learned", learnedDate: "2026-12-29", note: "Solid — Session 1 (2026-12-29)" },
+    { id: "cmd-lsltr", cmd: "ls -ltr", desc: "Detailed list (permissions, owner, size, timestamp), newest at bottom", category: "Navigation", status: "learned", learnedDate: "2026-12-29", note: "Keep a space after ls — Session 1" },
+    { id: "cmd-mkdir", cmd: "mkdir", desc: "Create directories", category: "Files", status: "learned", learnedDate: "2026-12-29", note: "Solid — Session 1 (2026-12-29)" },
+    { id: "cmd-rm", cmd: "rm", desc: "Delete files (no Recycle Bin!)", category: "Files", status: "learned", learnedDate: "2026-12-29", note: "Solid — Session 1 (2026-12-29)" },
+    { id: "cmd-rmr", cmd: "rm -r", desc: "Delete directories and contents recursively", category: "Files", status: "learned", learnedDate: "2026-12-29", note: "Always check pwd first — Session 1" },
+    { id: "cmd-nproc", cmd: "nproc", desc: "Show total CPU cores available (not currently used)", category: "System Info", status: "learned", learnedDate: "2026-12-29", note: "Solid — Session 1 (2026-12-29)" },
+    { id: "cmd-dfh", cmd: "df -h", desc: "Check disk space in human-readable format (GB/MB)", category: "System Info", status: "learned", learnedDate: "2026-12-29", note: "Solid — Session 1 (2026-12-29)" },
+    { id: "cmd-cat", cmd: "cat <filename>", desc: "Display file contents in the terminal", category: "Files", status: "learned", learnedDate: "2026-12-29", note: "Solid — Session 1 (2026-12-29)" },
 
     { id: "rev-lspwd", cmd: "ls vs pwd", desc: "ls lists contents inside a folder; pwd prints which folder you are currently in", category: "Review", status: "review", note: "Needs Review — Session 1 correction" },
     { id: "rev-cdup", cmd: "cd ../..", desc: "Move up 2 directories (cd ../ moves up only 1)", category: "Review", status: "review", note: "Needs Review — Session 1 correction" },

@@ -731,6 +731,109 @@ code,
   margin-bottom: 10px;
 }
 
+.form-grid-4 {
+  display: grid;
+  grid-template-columns: 150px 1fr 130px 130px;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.goal-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.goal-input {
+  width: 60px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.goal-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.daily-meters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.meter-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.meter-pct {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.meter-pct.amber {
+  color: var(--amber);
+}
+
+.meter-pct.green {
+  color: var(--green);
+}
+
+.meter-detail {
+  font-size: 0.74rem;
+  color: var(--text-faint);
+  margin-top: 6px;
+}
+
+.progress-fill.green {
+  background: var(--green);
+}
+
+.progress-fill.amber {
+  background: var(--amber);
+}
+
+.daily-bar-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 220px;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 10px;
+  background: var(--bg-subtle);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  font-size: 0.82rem;
+}
+
+.daily-bar-row:last-child {
+  margin-bottom: 0;
+}
+
+.daily-bar-meta {
+  text-align: right;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
 .form-textarea {
   width: 100%;
   min-height: 70px;
@@ -824,8 +927,11 @@ code,
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; }
   .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .daily-meters { grid-template-columns: 1fr; }
+  .daily-bar-row { grid-template-columns: 95px 1fr; }
+  .daily-bar-meta { grid-column: 1 / -1; text-align: left; }
   .two-col { grid-template-columns: 1fr; }
-  .form-grid { grid-template-columns: 1fr; }
+  .form-grid, .form-grid-4 { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 520px) {
