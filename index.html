@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nandyala Prashanth — Portfolio &amp; DevOps Learning Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="avatar" id="brand-initials">NP</div>
+        <div>
+          <div class="brand-name" id="brand-name">Nandyala Prashanth</div>
+          <div class="brand-sub">
+            <span>DevOps Hub</span>
+            <span class="private-pill">Local / Private</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Main sections">
+        <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+        <button class="tab-btn" data-tab="tracker" role="tab" aria-selected="false">Roadmap</button>
+        <button class="tab-btn" data-tab="commands" role="tab" aria-selected="false">Command Lab &amp; Quiz</button>
+        <button class="tab-btn" data-tab="portfolio" role="tab" aria-selected="false">Portfolio / Resume</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-sm" id="btn-export-md" title="Copy or download Markdown progress summary">Export MD</button>
+        <button class="btn btn-sm" id="btn-theme" title="Toggle light/dark theme">Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- OVERVIEW -->
+    <section id="view-overview" class="view active" aria-label="Overview">
+      <div class="hero">
+        <div>
+          <span class="eyebrow">Career Transition · Cloud / Platform / DevOps</span>
+          <h1 id="hero-name">Nandyala Prashanth</h1>
+          <p id="hero-summary"></p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-jump="commands">Take Quick Re-Quiz</button>
+            <button class="btn" data-jump="tracker">Open 7-Stage Roadmap</button>
+            <button class="btn" data-jump="portfolio">View Resume</button>
+          </div>
+        </div>
+
+        <div class="terminal-preview" aria-label="Latest learning session snapshot">
+          <div class="terminal-dots"><span></span><span></span><span></span></div>
+          <div><span class="t-prompt">prashanth@wsl:~$</span> pwd</div>
+          <div class="t-dim">/home/prashanth</div>
+          <div><span class="t-prompt">prashanth@wsl:~$</span> ls -ltr</div>
+          <div class="t-ok">nandyala &nbsp;# E492 &amp; E212 resolved</div>
+          <div><span class="t-prompt">prashanth@wsl:~$</span> quiz --session 1</div>
+          <div class="t-ok">Score: 9.5 / 12 (Bonus skipped)</div>
+          <div><span class="t-prompt">prashanth@wsl:~$</span> next --linux</div>
+          <div class="t-warn">cp  mv  free -h  grep  chmod</div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Roadmap Progress</div>
+          <div class="stat-value" id="stat-roadmap-pct">0%</div>
+          <div class="progress-track"><div class="progress-fill" id="stat-roadmap-bar" style="width: 0%"></div></div>
+          <div class="stat-sub" id="stat-roadmap-count">0 / 0 tasks complete</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Commands Learned</div>
+          <div class="stat-value" id="stat-cmd-learned">0</div>
+          <div class="stat-sub" id="stat-cmd-sub">Linux Stage 1A</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Needs Review</div>
+          <div class="stat-value" style="color: var(--amber)" id="stat-cmd-review">0</div>
+          <div class="stat-sub">Flagged for re-quiz</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Latest Quiz Score</div>
+          <div class="stat-value" style="color: var(--accent)" id="stat-quiz-score">9.5 / 12</div>
+          <div class="stat-sub" id="stat-quiz-note">Bonus skipped · Session 1</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Hands-On Practice (Session 1 · 2026-12-29)</h3>
+          <ul class="list-clean" id="overview-practice"></ul>
+          <div style="margin-top: 14px">
+            <h3 style="font-size: 0.92rem">Up Next in Linux</h3>
+            <div class="tag-list" id="overview-next"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Recent Check-In Log</h3>
+          <div id="overview-logs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROADMAP TRACKER -->
+    <section id="view-tracker" class="view" aria-label="7-Stage Learning Roadmap">
+      <div class="section-header" style="margin-top: 0">
+        <div>
+          <h2>7-Stage DevOps / Cloud / Platform Roadmap</h2>
+          <p class="section-sub">Check items off as you build hands-on proof. Saved automatically in your browser.</p>
+        </div>
+        <div style="display: flex; gap: 8px">
+          <button class="btn btn-sm" id="btn-expand-all">Expand All</button>
+          <button class="btn btn-sm" id="btn-reset-data">Reset Saved State</button>
+        </div>
+      </div>
+
+      <div id="roadmap-container"></div>
+
+      <div class="card" style="margin-top: 22px">
+        <h3>Add Check-In / Session Log</h3>
+        <form id="log-form">
+          <div class="form-grid">
+            <input class="form-input" type="date" id="log-date" required />
+            <input class="form-input" type="text" id="log-title" placeholder="Topic (e.g., Linux Session 2 — Permissions & grep)" required />
+            <input class="form-input" type="text" id="log-score" placeholder="Quiz (e.g., 10/10)" />
+          </div>
+          <textarea class="form-textarea" id="log-summary" placeholder="What clicked, what you built in WSL Ubuntu, and what to review next..." required></textarea>
+          <button class="btn btn-primary btn-sm" type="submit">Save Check-In</button>
+        </form>
+        <div id="tracker-logs" style="margin-top: 16px"></div>
+      </div>
+    </section>
+
+    <!-- COMMAND LAB & QUIZ -->
+    <section id="view-commands" class="view" aria-label="Linux Command Lab and Quiz">
+      <div class="section-header" style="margin-top: 0">
+        <div>
+          <h2>Linux Command Lab</h2>
+          <p class="section-sub">Filter learned commands, review items, and upcoming topics. Click status to cycle or copy commands.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input class="search-input" type="search" id="cmd-search" placeholder="Search commands, descriptions, or notes..." />
+        <div class="filter-pills" id="cmd-filters">
+          <button class="pill-btn active" data-filter="all">All</button>
+          <button class="pill-btn" data-filter="learned">Learned</button>
+          <button class="pill-btn" data-filter="review">Needs Review</button>
+          <button class="pill-btn" data-filter="next">Up Next</button>
+        </div>
+      </div>
+
+      <div class="cmd-grid" id="cmd-grid"></div>
+
+      <div class="quiz-box">
+        <div class="section-header" style="margin-top: 0">
+          <div>
+            <h2>Quick Re-Quiz (Session 1 Review Items)</h2>
+            <p class="section-sub">Tests: <code>cd ../..</code>, quitting <code>top</code>, <code>vi</code> save/exit flow, <code>~</code> shortcut, and <code>ls</code> vs <code>pwd</code>.</p>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center">
+            <span class="badge badge-neutral" id="quiz-live-score">0 / 5 answered</span>
+            <button class="btn btn-sm" id="btn-reset-quiz">Retry Quiz</button>
+          </div>
+        </div>
+        <div id="quiz-container"></div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO / RESUME -->
+    <section id="view-portfolio" class="view" aria-label="Portfolio and Resume">
+      <div class="section-header no-print" style="margin-top: 0">
+        <div>
+          <h2>Portfolio &amp; Resume Preview</h2>
+          <p class="section-sub">Safe privacy defaults: phone omitted, client anonymized. Edit <code>data.js</code> anytime to customize.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" id="btn-print-resume">Print / Save PDF</button>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap">
+          <div>
+            <h1 style="margin: 0 0 4px; font-size: 1.7rem" id="pf-name"></h1>
+            <div style="color: var(--accent); font-weight: 600; font-size: 0.95rem" id="pf-headline"></div>
+            <div style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px" id="pf-meta"></div>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap" class="no-print" id="pf-links"></div>
+        </div>
+        <p style="color: var(--text-muted); margin: 14px 0 0" id="pf-summary"></p>
+      </div>
+
+      <div class="card">
+        <h3>Work Experience</h3>
+        <div id="pf-experience"></div>
+      </div>
+
+      <div class="two-col" style="margin-top: 14px">
+        <div class="card">
+          <h3>Technical Skills</h3>
+          <div id="pf-skills"></div>
+        </div>
+        <div class="card">
+          <h3>Projects &amp; Portfolio Roadmap</h3>
+          <div id="pf-projects"></div>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-top: 14px">
+        <div class="card">
+          <h3>Education</h3>
+          <div id="pf-education"></div>
+        </div>
+        <div class="card">
+          <h3>Certifications &amp; Languages</h3>
+          <div id="pf-certs"></div>
+          <div style="margin-top: 12px; font-size: 0.84rem; color: var(--text-muted)" id="pf-languages"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Private local build for Nandyala Prashanth · Zero external dependencies · State stored in browser <code>localStorage</code>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

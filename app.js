@@ -1,0 +1,558 @@
+(function () {
+  "use strict";
+
+  const DATA = window.SITE_DATA;
+  const STORAGE_KEY = "prashanth_devops_hub_v1";
+
+  const defaultState = {
+    theme: "dark",
+    tasks: {},
+    commandStatus: {},
+    logs: [],
+    openStages: { "stage-1": true }
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(defaultState);
+      const parsed = JSON.parse(raw);
+      return {
+        theme: parsed.theme === "light" ? "light" : "dark",
+        tasks: parsed.tasks || {},
+        commandStatus: parsed.commandStatus || {},
+        logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+        openStages: parsed.openStages || { "stage-1": true }
+      };
+    } catch {
+      return structuredClone(defaultState);
+    }
+  }
+
+  let state = loadState();
+  let cmdFilter = "all";
+  let cmdSearch = "";
+  let quizAnswers = {};
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      showToast("Could not save to localStorage");
+    }
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function getCmdStatus(cmd) {
+    return state.commandStatus[cmd.id] || cmd.status;
+  }
+
+  function getAllLogs() {
+    return [...state.logs, ...DATA.checkInLog];
+  }
+
+  function applyTheme() {
+    document.body.classList.toggle("light", state.theme === "light");
+    document.getElementById("btn-theme").textContent = state.theme === "light" ? "Dark" : "Light";
+  }
+
+  function switchTab(tabId) {
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      const active = btn.dataset.tab === tabId;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+    document.querySelectorAll(".view").forEach((view) => {
+      view.classList.toggle("active", view.id === "view-" + tabId);
+    });
+  }
+
+  function computeProgress() {
+    let total = 0;
+    let done = 0;
+    DATA.roadmap.forEach((stage) => {
+      stage.tasks.forEach((t) => {
+        total += 1;
+        const checked = t.id in state.tasks ? state.tasks[t.id] : t.done;
+        if (checked) done += 1;
+      });
+    });
+    const learnedCmds = DATA.commands.filter((c) => getCmdStatus(c) === "learned").length;
+    const reviewCmds = DATA.commands.filter((c) => getCmdStatus(c) === "review").length;
+    const nextCmds = DATA.commands.filter((c) => getCmdStatus(c) === "next");
+    return {
+      total,
+      done,
+      pct: total ? Math.round((done / total) * 100) : 0,
+      learnedCmds,
+      reviewCmds,
+      nextCmds
+    };
+  }
+
+  function renderStats() {
+    const p = computeProgress();
+    document.getElementById("stat-roadmap-pct").textContent = p.pct + "%";
+    document.getElementById("stat-roadmap-bar").style.width = p.pct + "%";
+    document.getElementById("stat-roadmap-count").textContent = `${p.done} / ${p.total} tasks complete`;
+    document.getElementById("stat-cmd-learned").textContent = String(p.learnedCmds);
+    document.getElementById("stat-cmd-review").textContent = String(p.reviewCmds);
+    document.getElementById("stat-quiz-score").textContent = DATA.metrics.latestQuizLabel;
+    document.getElementById("stat-quiz-note").textContent = DATA.metrics.latestQuizNote;
+
+    const nextEl = document.getElementById("overview-next");
+    nextEl.innerHTML = p.nextCmds.length
+      ? p.nextCmds.map((c) => `<span class="tag mono">${esc(c.cmd)}</span>`).join("")
+      : `<span class="badge badge-learned">All queued commands learned!</span>`;
+  }
+
+  function renderLogsInto(containerId, limit) {
+    const logs = getAllLogs();
+    const slice = limit ? logs.slice(0, limit) : logs;
+    document.getElementById(containerId).innerHTML = slice
+      .map(
+        (l) => `
+      <div class="log-item">
+        <div class="log-head">
+          <span class="log-title">${esc(l.title)}</span>
+          <span class="log-date">${esc(l.date)}${l.score ? ` · ${esc(l.score)}` : ""}</span>
+        </div>
+        <p class="log-summary">${esc(l.summary)}</p>
+      </div>`
+      )
+      .join("");
+  }
+
+  function renderOverview() {
+    document.getElementById("brand-initials").textContent = DATA.profile.initials;
+    document.getElementById("brand-name").textContent = DATA.profile.name;
+    document.getElementById("hero-name").textContent = DATA.profile.name;
+    document.getElementById("hero-summary").textContent = DATA.profile.summary;
+    document.getElementById("overview-practice").innerHTML = DATA.practiceHighlights
+      .map((item) => `<li>${esc(item)}</li>`)
+      .join("");
+    renderLogsInto("overview-logs", 3);
+    renderStats();
+  }
+
+  function renderRoadmap() {
+    const container = document.getElementById("roadmap-container");
+    container.innerHTML = DATA.roadmap
+      .map((stage) => {
+        const doneCount = stage.tasks.filter((t) => (t.id in state.tasks ? state.tasks[t.id] : t.done)).length;
+        const pct = Math.round((doneCount / stage.tasks.length) * 100);
+        const isOpen = !!state.openStages[stage.id];
+        const statusBadge =
+          doneCount === stage.tasks.length
+            ? `<span class="badge badge-learned">Done</span>`
+            : stage.status === "in_progress" || doneCount > 0
+              ? `<span class="badge badge-review">In Progress</span>`
+              : `<span class="badge badge-neutral">Not Started</span>`;
+        return `
+        <div class="stage-card ${isOpen ? "open" : ""}" data-stage="${esc(stage.id)}">
+          <button class="stage-header" type="button" data-toggle-stage="${esc(stage.id)}">
+            <div class="stage-num">${stage.number}</div>
+            <div>
+              <div class="stage-title">${esc(stage.title)} ${statusBadge}</div>
+              <div class="stage-sub">${esc(stage.subtitle)}</div>
+            </div>
+            <div class="stage-meta">
+              <div style="font-size:0.8rem;font-weight:600">${doneCount} / ${stage.tasks.length} · ${pct}%</div>
+              <div class="progress-track" style="margin-top:5px"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>
+          </button>
+          <div class="stage-body">
+            ${stage.tasks
+              .map((t) => {
+                const checked = t.id in state.tasks ? state.tasks[t.id] : t.done;
+                return `
+                <label class="task-row ${checked ? "done" : ""}">
+                  <input type="checkbox" data-task-id="${esc(t.id)}" ${checked ? "checked" : ""} />
+                  <span>${esc(t.label)}</span>
+                </label>`;
+              })
+              .join("")}
+          </div>
+        </div>`;
+      })
+      .join("");
+
+    renderLogsInto("tracker-logs");
+  }
+
+  function statusMeta(status) {
+    if (status === "learned") return { cls: "badge-learned", label: "Completed" };
+    if (status === "review") return { cls: "badge-review", label: "Needs Review" };
+    return { cls: "badge-next", label: "Up Next" };
+  }
+
+  function renderCommands() {
+    const q = cmdSearch.trim().toLowerCase();
+    const filtered = DATA.commands.filter((c) => {
+      const st = getCmdStatus(c);
+      if (cmdFilter !== "all" && st !== cmdFilter) return false;
+      if (!q) return true;
+      return (
+        c.cmd.toLowerCase().includes(q) ||
+        c.desc.toLowerCase().includes(q) ||
+        c.category.toLowerCase().includes(q) ||
+        c.note.toLowerCase().includes(q)
+      );
+    });
+
+    const grid = document.getElementById("cmd-grid");
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-muted)">No commands match that filter.</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered
+      .map((c) => {
+        const st = getCmdStatus(c);
+        const meta = statusMeta(st);
+        const copyVal = c.cmd.split(" -> ")[0].split(" (")[0];
+        return `
+        <div class="cmd-card">
+          <div class="cmd-top">
+            <span class="cmd-code">${esc(c.cmd)}</span>
+            <button class="badge ${meta.cls}" style="border:none;cursor:pointer" data-cycle-cmd="${esc(c.id)}" title="Click to cycle status">${meta.label}</button>
+          </div>
+          <div class="cmd-desc">${esc(c.desc)}</div>
+          <div class="cmd-note">${esc(c.category)} · ${esc(c.note)}</div>
+          <div class="cmd-footer">
+            <span style="font-size:0.74rem;color:var(--text-faint)">Click badge to update</span>
+            <button class="btn btn-sm" data-copy="${esc(copyVal)}">Copy</button>
+          </div>
+        </div>`;
+      })
+      .join("");
+  }
+
+  function renderQuiz() {
+    const container = document.getElementById("quiz-container");
+    let answered = 0;
+    let correct = 0;
+
+    container.innerHTML = DATA.quizQuestions
+      .map((q, idx) => {
+        const picked = quizAnswers[q.id];
+        if (picked !== undefined) {
+          answered += 1;
+          if (picked === q.answer) correct += 1;
+        }
+        return `
+        <div class="quiz-q">
+          <div class="quiz-prompt">${idx + 1}. ${esc(q.prompt)}</div>
+          <div class="quiz-opts">
+            ${q.options
+              .map((opt, oIdx) => {
+                let cls = "opt-btn";
+                if (picked !== undefined) {
+                  if (oIdx === q.answer) cls += " correct";
+                  else if (oIdx === picked) cls += " wrong";
+                }
+                return `<button type="button" class="${cls}" data-qid="${esc(q.id)}" data-oidx="${oIdx}">${esc(opt)}</button>`;
+              })
+              .join("")}
+          </div>
+          ${
+            picked !== undefined
+              ? `<div class="quiz-explain">${picked === q.answer ? "✅ Correct — " : "❌ Review — "}${esc(q.explain)}</div>`
+              : ""
+          }
+        </div>`;
+      })
+      .join("");
+
+    document.getElementById("quiz-live-score").textContent =
+      answered === DATA.quizQuestions.length
+        ? `Score: ${correct} / ${DATA.quizQuestions.length}`
+        : `${answered} / ${DATA.quizQuestions.length} answered`;
+  }
+
+  function renderPortfolio() {
+    const p = DATA.profile;
+    document.getElementById("pf-name").textContent = p.name;
+    document.getElementById("pf-headline").textContent = `${p.headline} · ${p.targetRole}`;
+    document.getElementById("pf-meta").textContent = `${p.location} · ${p.experienceYears} experience · ${p.email}`;
+    document.getElementById("pf-summary").textContent = p.summary;
+    document.getElementById("pf-links").innerHTML = `
+      <a class="btn btn-sm" href="${esc(p.linkedin)}" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a class="btn btn-sm" href="${esc(p.github)}" target="_blank" rel="noreferrer">GitHub</a>
+      <a class="btn btn-sm" href="mailto:${esc(p.email)}">Email</a>
+    `;
+
+    document.getElementById("pf-experience").innerHTML = DATA.experience
+      .map(
+        (exp) => `
+      <div style="font-weight:700;margin-bottom:10px;color:var(--text)">${esc(exp.company)} <span style="font-weight:400;color:var(--text-faint)">· ${esc(exp.location)}</span></div>
+      ${exp.roles
+        .map(
+          (r) => `
+        <div class="role-block">
+          <div class="role-head">
+            <span class="role-title">${esc(r.title)}</span>
+            <span class="role-period">${esc(r.period)}</span>
+          </div>
+          ${r.clientNote ? `<div class="role-client">${esc(r.clientNote)}</div>` : ""}
+          <ul class="list-clean">${r.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+        </div>`
+        )
+        .join("")}`
+      )
+      .join("");
+
+    document.getElementById("pf-skills").innerHTML = DATA.skills
+      .map(
+        (s) => `
+      <div style="margin-bottom:14px">
+        <div style="font-size:0.84rem;font-weight:600;margin-bottom:6px">${esc(s.group)}</div>
+        <div class="tag-list">${s.items.map((it) => `<span class="tag">${esc(it)}</span>`).join("")}</div>
+      </div>`
+      )
+      .join("");
+
+    document.getElementById("pf-projects").innerHTML = DATA.projects
+      .map(
+        (pr) => `
+      <div class="role-block">
+        <div class="role-head">
+          <span class="role-title" style="font-size:0.92rem">${esc(pr.title)}</span>
+          <span class="badge ${pr.status.startsWith("Completed") ? "badge-learned" : "badge-next"}">${esc(pr.status)}</span>
+        </div>
+        <p style="margin:6px 0 8px;font-size:0.84rem;color:var(--text-muted)">${esc(pr.description)}</p>
+        <div class="tag-list">${pr.stack.map((st) => `<span class="tag mono" style="font-size:0.74rem">${esc(st)}</span>`).join("")}</div>
+      </div>`
+      )
+      .join("");
+
+    document.getElementById("pf-education").innerHTML = DATA.education
+      .map(
+        (ed) => `
+      <div style="margin-bottom:12px">
+        <div style="font-weight:600;font-size:0.92rem">${esc(ed.degree)}</div>
+        <div style="font-size:0.84rem;color:var(--text-muted)">${esc(ed.institution)}</div>
+        <div style="font-size:0.78rem;color:var(--text-faint)">${esc(ed.period)}</div>
+      </div>`
+      )
+      .join("");
+
+    document.getElementById("pf-certs").innerHTML = DATA.certifications
+      .map(
+        (c) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+        <span style="font-size:0.86rem">${esc(c.name)}</span>
+        <span class="badge ${c.status === "Completed" ? "badge-learned" : "badge-next"}">${esc(c.status)}</span>
+      </div>`
+      )
+      .join("");
+
+    document.getElementById("pf-languages").textContent = "Languages: " + DATA.profile.languages.join(", ");
+  }
+
+  function exportMarkdown() {
+    const p = computeProgress();
+    const learned = DATA.commands.filter((c) => getCmdStatus(c) === "learned").map((c) => `- [x] \`${c.cmd}\` — ${c.desc}`);
+    const review = DATA.commands.filter((c) => getCmdStatus(c) === "review").map((c) => `- [ ] \`${c.cmd}\` — ${c.desc}`);
+    const next = DATA.commands.filter((c) => getCmdStatus(c) === "next").map((c) => `- [ ] \`${c.cmd}\` — ${c.desc}`);
+    const md = [
+      `# DevOps Learning Snapshot (${new Date().toISOString().slice(0, 10)})`,
+      ``,
+      `- Roadmap Progress: **${p.done} / ${p.total} (${p.pct}%)**`,
+      `- Latest Quiz Score: **${DATA.metrics.latestQuizLabel}** (${DATA.metrics.latestQuizNote})`,
+      ``,
+      `## Completed / Learned Commands`,
+      ...learned,
+      ``,
+      `## Needs Review`,
+      ...review,
+      ``,
+      `## Up Next`,
+      ...next
+    ].join("\n");
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(md).then(
+        () => showToast("Markdown snapshot copied to clipboard"),
+        () => downloadText("learning-snapshot.md", md)
+      );
+    } else {
+      downloadText("learning-snapshot.md", md);
+    }
+  }
+
+  function downloadText(filename, content) {
+    const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("Downloaded " + filename);
+  }
+
+  function wireEvents() {
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll("[data-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.jump));
+    });
+
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      saveState();
+      applyTheme();
+    });
+
+    document.getElementById("btn-export-md").addEventListener("click", exportMarkdown);
+    document.getElementById("btn-print-resume").addEventListener("click", () => window.print());
+
+    document.getElementById("roadmap-container").addEventListener("click", (e) => {
+      const toggle = e.target.closest("[data-toggle-stage]");
+      if (toggle) {
+        const sid = toggle.dataset.toggleStage;
+        state.openStages[sid] = !state.openStages[sid];
+        saveState();
+        renderRoadmap();
+      }
+    });
+
+    document.getElementById("roadmap-container").addEventListener("change", (e) => {
+      const cb = e.target.closest("[data-task-id]");
+      if (!cb) return;
+      state.tasks[cb.dataset.taskId] = cb.checked;
+      saveState();
+      renderRoadmap();
+      renderStats();
+    });
+
+    document.getElementById("btn-expand-all").addEventListener("click", () => {
+      const allOpen = DATA.roadmap.every((s) => state.openStages[s.id]);
+      DATA.roadmap.forEach((s) => {
+        state.openStages[s.id] = !allOpen;
+      });
+      saveState();
+      renderRoadmap();
+    });
+
+    document.getElementById("btn-reset-data").addEventListener("click", () => {
+      state = structuredClone(defaultState);
+      saveState();
+      applyTheme();
+      renderOverview();
+      renderRoadmap();
+      renderCommands();
+      showToast("Saved browser state reset to defaults");
+    });
+
+    document.getElementById("log-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const date = document.getElementById("log-date").value;
+      const title = document.getElementById("log-title").value.trim();
+      const score = document.getElementById("log-score").value.trim();
+      const summary = document.getElementById("log-summary").value.trim();
+      if (!date || !title || !summary) return;
+      state.logs.unshift({ date, title, score, summary });
+      saveState();
+      e.target.reset();
+      document.getElementById("log-date").value = new Date().toISOString().slice(0, 10);
+      renderLogsInto("tracker-logs");
+      renderLogsInto("overview-logs", 3);
+      showToast("Session check-in saved");
+    });
+
+    document.getElementById("cmd-search").addEventListener("input", (e) => {
+      cmdSearch = e.target.value;
+      renderCommands();
+    });
+
+    document.getElementById("cmd-filters").addEventListener("click", (e) => {
+      const pill = e.target.closest("[data-filter]");
+      if (!pill) return;
+      cmdFilter = pill.dataset.filter;
+      document.querySelectorAll("#cmd-filters .pill-btn").forEach((b) => {
+        b.classList.toggle("active", b === pill);
+      });
+      renderCommands();
+    });
+
+    document.getElementById("cmd-grid").addEventListener("click", (e) => {
+      const cycle = e.target.closest("[data-cycle-cmd]");
+      if (cycle) {
+        const id = cycle.dataset.cycleCmd;
+        const cmdObj = DATA.commands.find((c) => c.id === id);
+        if (!cmdObj) return;
+        const order = ["learned", "review", "next"];
+        const cur = getCmdStatus(cmdObj);
+        const nxt = order[(order.indexOf(cur) + 1) % order.length];
+        state.commandStatus[id] = nxt;
+        saveState();
+        renderCommands();
+        renderStats();
+        showToast(`Marked "${cmdObj.cmd}" as ${statusMeta(nxt).label}`);
+        return;
+      }
+
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) {
+        const text = copyBtn.dataset.copy;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(`Copied: ${text}`),
+            () => showToast(text)
+          );
+        } else {
+          showToast(text);
+        }
+      }
+    });
+
+    document.getElementById("quiz-container").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-qid]");
+      if (!btn) return;
+      const qid = btn.dataset.qid;
+      const oidx = Number(btn.dataset.oidx);
+      quizAnswers[qid] = oidx;
+      const q = DATA.quizQuestions.find((item) => item.id === qid);
+      if (q && oidx === q.answer && q.reviewId) {
+        state.commandStatus[q.reviewId] = "learned";
+        saveState();
+        renderCommands();
+        renderStats();
+      }
+      renderQuiz();
+    });
+
+    document.getElementById("btn-reset-quiz").addEventListener("click", () => {
+      quizAnswers = {};
+      renderQuiz();
+    });
+  }
+
+  document.getElementById("log-date").value = new Date().toISOString().slice(0, 10);
+  applyTheme();
+  renderOverview();
+  renderRoadmap();
+  renderCommands();
+  renderQuiz();
+  renderPortfolio();
+  wireEvents();
+})();

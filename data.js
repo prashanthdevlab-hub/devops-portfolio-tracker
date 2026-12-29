@@ -1,0 +1,330 @@
+// Single source of truth for your Portfolio + DevOps Learning Tracker.
+// Note: Safe privacy defaults are enabled (phone hidden, client anonymized).
+// Because this repo is private, customize any fields below as needed before exporting.
+
+window.SITE_DATA = {
+  profile: {
+    name: "Nandyala Prashanth",
+    initials: "NP",
+    headline: "App Ops & DevOps Tooling Engineer",
+    targetRole: "Transitioning into Cloud / Platform / DevOps Engineering",
+    location: "Hyderabad, India",
+    email: "prashanth.devlab@gmail.com",
+    linkedin: "https://www.linkedin.com/in/prashanthnandyala-a6b725181",
+    github: "https://github.com/prashanthdevlab-hub",
+    experienceYears: "4.5 yrs",
+    summary:
+      "DevOps and developer-tooling engineer with 4.5 years at Cognizant administering enterprise GitHub (EMU), Okta/AD provisioning, JFrog Artifactory & Xray, Octopus Deploy, and GitHub Actions pipelines. Focused on root-cause CI/CD debugging, multi-organization platform onboarding, and building hands-on depth across Linux, AWS, Terraform, and Kubernetes.",
+    languages: ["English", "Hindi", "Telugu"]
+  },
+
+  metrics: {
+    startedDate: "2026-12-29",
+    latestQuizLabel: "9.5 / 12",
+    latestQuizNote: "Bonus skipped · Session 1"
+  },
+
+  experience: [
+    {
+      company: "Cognizant",
+      location: "Hyderabad, India",
+      roles: [
+        {
+          title: "App Ops Engineer & Programmer Analyst",
+          clientNote: "Enterprise client: Global management consulting firm",
+          period: "Oct 2024 – Present (App Ops Engineer since Nov 2026)",
+          bullets: [
+            "Deliver L2 developer-tooling support across GitHub Enterprise Managed Users (EMU), Okta/Active Directory group synchronization, and user onboarding.",
+            "Create and govern GitHub organizations following internal naming conventions and SDLC approval gates.",
+            "Configure and manage JFrog Artifactory repositories (PyPI, Docker, Helm, npm, generic), including a Docker remote repository proxying a private Google Artifact Registry — replacing manual image pushes with cached, Xray-scanned pulls.",
+            "Grant and verify Octopus Deploy space access and coordinate shared-space reuse across multiple GitHub organizations, alongside onboarding onto a common AWS EKS pipeline setup.",
+            "Decommission SonarQube, JFrog, Docker, and Helm resources for retired organizations following written owner sign-off.",
+            "Diagnose GitHub Actions CI/CD failures (JFrog 401/404 errors, Twine uploads, generic artifact pushes), tracing root causes to missing virtual-repo deployment targets, wrong repository keys, expired tokens, and unencoded secrets.",
+            "Manage ServiceNow requests and escalations across Identity, Cloud Infrastructure, and Tooling teams to minimize hand-offs and resolution delays.",
+            "Audited a stalled AD service-account ServiceNow request that crossed six support groups, identifying intake/routing/ownership gaps and proposing a streamlined escalation sequence."
+          ]
+        },
+        {
+          title: "Junior Software Engineer",
+          period: "Jul 2023 – Oct 2024",
+          bullets: [
+            "Provisioned and managed user access across enterprise developer tools and platforms.",
+            "Supported CI/CD pipelines and resolved build and deployment failures involving permissions and API keys.",
+            "Assisted with JFrog Artifactory and Octopus Deploy administration.",
+            "Validated API endpoints and integrations using Postman."
+          ]
+        },
+        {
+          title: "System Engineer",
+          period: "Jun 2022 – Jul 2023",
+          bullets: [
+            "Supported infrastructure and access management for developer tooling.",
+            "Assisted with troubleshooting CI/CD, build, and release deployment issues."
+          ]
+        }
+      ]
+    }
+  ],
+
+  skills: [
+    {
+      group: "Source Control & Identity",
+      items: ["GitHub Enterprise (EMU)", "GitHub Orgs & RBAC", "Okta", "Active Directory (AD)", "SCIM Provisioning"]
+    },
+    {
+      group: "Artifacts & Supply Chain",
+      items: ["JFrog Artifactory (Local/Remote/Virtual)", "JFrog Xray", "Google Artifact Registry", "PyPI & Twine", "Docker", "Helm", "npm", "SonarQube"]
+    },
+    {
+      group: "CI/CD, Cloud & IaC",
+      items: ["GitHub Actions", "Octopus Deploy", "AWS EKS (supporting)", "Azure Key Vault", "Terraform (learning deeply)"]
+    },
+    {
+      group: "Scripting, ITSM & APIs",
+      items: ["Linux (WSL Ubuntu — active)", "Python", "Bash", "PowerShell", "ServiceNow", "Postman", "MuleSoft Anypoint Platform", "n8n"]
+    },
+    {
+      group: "Tool Access Admin",
+      items: ["GitHub Copilot", "Cursor", "Lovable", "IntelliJ", "Zephyr"]
+    }
+  ],
+
+  projects: [
+    {
+      status: "Completed",
+      title: "Local Laptop Usage Dashboard",
+      stack: ["Python", "Local Dashboard", "Privacy-first"],
+      description:
+        "Built a local-only Python utility with a live dashboard tracking daily laptop usage by application, with zero external data sharing."
+    },
+    {
+      status: "Completed",
+      title: "GAR Proxy with Automated Xray Scanning",
+      stack: ["JFrog Artifactory", "Docker", "Google Artifact Registry", "Xray"],
+      description:
+        "Configured a Docker remote repository proxying a vendor's private Google Artifact Registry, shifting teams from manual pushes to cached, security-scanned pulls."
+    },
+    {
+      status: "Planned · Stage 5–7",
+      title: "End-to-End AWS + EKS Platform via Terraform",
+      stack: ["Terraform", "AWS", "GitHub Actions", "Helm", "Trivy"],
+      description:
+        "Upcoming portfolio build: VPC, IAM (GitHub OIDC), S3 remote state, reusable workflows, multi-stage Docker build, vulnerability scan, and Helm deploy."
+    },
+    {
+      status: "Planned · Stage 2–4",
+      title: "Self-Service Repo & Org Onboarding Automation",
+      stack: ["Python", "GitHub REST API", "Terraform", "YAML"],
+      description:
+        "Upcoming DevEx showcase: PR-driven repo provisioning (branch rules, CODEOWNERS, secrets, starter CI workflow) replacing manual ticket workflows."
+    }
+  ],
+
+  education: [
+    {
+      degree: "Master of Computer Science",
+      institution: "Bankatlal Badruka College for Information Technology",
+      period: "Completed June 2023"
+    },
+    {
+      degree: "Bachelor of Computer Science",
+      institution: "Government City College Nayapul",
+      period: "March 2018 – October 2021"
+    }
+  ],
+
+  certifications: [
+    { name: "Learning GitHub", status: "Completed" },
+    { name: "HashiCorp Terraform Associate OR GitHub Actions (GH-200)", status: "Target" }
+  ],
+
+  roadmap: [
+    {
+      id: "stage-1",
+      number: 1,
+      title: "Linux (+ Networking & Git)",
+      status: "in_progress",
+      subtitle: "WSL Ubuntu active · Learning from scratch via YouTube + hands-on labs",
+      tasks: [
+        { id: "s1-fs", label: "Filesystem & navigation (pwd, ls -la, cd, mkdir, cp, mv, rm)", done: false },
+        { id: "s1-view", label: "Viewing & writing files (cat, less, head, tail -f, >, >>)", done: false },
+        { id: "s1-perm", label: "Users, groups, permissions & sudo (chmod, chown, rwx, 644/755/600)", done: false },
+        { id: "s1-pipes", label: "Pipes, redirection & text tools (|, grep, awk, sed, cut, sort, wc, find)", done: false },
+        { id: "s1-proc", label: "Processes, services & resources (ps, top/htop, kill, df -h, free -h, systemctl, journalctl)", done: false },
+        { id: "s1-pkg", label: "Package management (apt), cron jobs & environment variables (export, PATH)", done: false },
+        { id: "s1-ssh", label: "SSH & basic networking (ssh, scp, curl -v, ss -tulnp, dig, ping, /etc/hosts)", done: false },
+        { id: "s1-net", label: "IP/CIDR/subnets, DNS, HTTP/HTTPS, TLS, reverse proxies & OAuth/OIDC/SAML", done: false },
+        { id: "s1-git", label: "Git workflows beyond admin (branching, merge vs rebase, conflicts, tags, cherry-pick)", done: false },
+        { id: "s1-quiz", label: "Stage 1 check-in quiz + hands-on verification passed", done: false }
+      ]
+    },
+    {
+      id: "stage-2",
+      number: 2,
+      title: "Bash + Python Automation",
+      status: "not_started",
+      subtitle: "REST APIs, JSON/YAML parsing, jq, error handling",
+      tasks: [
+        { id: "s2-bash", label: "Bash scripts (variables, loops, set -euo pipefail, exit codes, jq)", done: false },
+        { id: "s2-py", label: "Python automation (requests, JSON/YAML, subprocess, CLI tools, error handling)", done: false },
+        { id: "s2-lab", label: "Script calling GitHub REST API with filtering & non-zero failure exit", done: false }
+      ]
+    },
+    {
+      id: "stage-3",
+      number: 3,
+      title: "Docker & Docker Compose",
+      status: "not_started",
+      subtitle: "Multi-stage Dockerfile, non-root user, Trivy scan",
+      tasks: [
+        { id: "s3-df", label: "Write a multi-stage, non-root Dockerfile with .dockerignore", done: false },
+        { id: "s3-comp", label: "Run app + database via Docker Compose with volumes & networks", done: false },
+        { id: "s3-dbg", label: "Scan image with Trivy and debug exited containers (logs, exec, inspect)", done: false }
+      ]
+    },
+    {
+      id: "stage-4",
+      number: 4,
+      title: "CI/CD (GitHub Actions)",
+      status: "not_started",
+      subtitle: "Reusable workflows, composite actions, keyless OIDC",
+      tasks: [
+        { id: "s4-wf", label: "Build lint -> test -> Docker build -> scan -> push workflow", done: false },
+        { id: "s4-reuse", label: "Extract reusable workflow and composite action", done: false },
+        { id: "s4-oidc", label: "Configure environments, approvals, and keyless OIDC auth", done: false }
+      ]
+    },
+    {
+      id: "stage-5",
+      number: 5,
+      title: "AWS Core",
+      status: "not_started",
+      subtitle: "IAM, VPC, EC2, S3, ALB, ECR, CloudWatch, $5 billing alarm",
+      tasks: [
+        { id: "s5-alarm", label: "Set up IAM (no root daily use) + $5 billing alarm on Day 1", done: false },
+        { id: "s5-net", label: "Build VPC (public/private subnets, route tables, IGW, NAT, SGs)", done: false },
+        { id: "s5-app", label: "Deploy Docker app using EC2/ALB/ECR/S3/Secrets Manager + CloudWatch logs", done: false }
+      ]
+    },
+    {
+      id: "stage-6",
+      number: 6,
+      title: "Terraform (IaC)",
+      status: "not_started",
+      subtitle: "Remote state + locking, modules, for_each, CI plan/apply",
+      tasks: [
+        { id: "s6-state", label: "Configure S3 remote state backend with locking", done: false },
+        { id: "s6-mod", label: "Rebuild AWS setup using reusable modules & for_each", done: false },
+        { id: "s6-ci", label: "Run terraform plan on PRs via GitHub Actions with OIDC", done: false }
+      ]
+    },
+    {
+      id: "stage-7",
+      number: 7,
+      title: "Kubernetes, Helm & Observability",
+      status: "not_started",
+      subtitle: "kind/EKS, Helm charts, kubectl debugging, Prometheus & Grafana",
+      tasks: [
+        { id: "s7-k8s", label: "Deploy app on kind/k3d (Deployment, Service, Ingress, ConfigMap, Secret, Probes)", done: false },
+        { id: "s7-helm", label: "Package app as a Helm chart and practice upgrades/rollbacks", done: false },
+        { id: "s7-dbg", label: "Diagnose CrashLoopBackOff, ImagePullBackOff & OOMKilled via kubectl", done: false },
+        { id: "s7-obs", label: "Set up metrics/logs/alerts (Prometheus/Grafana or CloudWatch) + Golden Signals", done: false }
+      ]
+    }
+  ],
+
+  commands: [
+    { id: "cmd-pwd", cmd: "pwd", desc: "Show current working directory", category: "Navigation", status: "learned", note: "Solid — Session 1 (2026-12-29)" },
+    { id: "cmd-ls", cmd: "ls", desc: "List files and folders in the current directory", category: "Navigation", status: "learned", note: "Solid — Session 1 (2026-12-29)" },
+    { id: "cmd-lsltr", cmd: "ls -ltr", desc: "Detailed list (permissions, owner, size, timestamp), newest at bottom", category: "Navigation", status: "learned", note: "Keep a space after ls — Session 1" },
+    { id: "cmd-mkdir", cmd: "mkdir", desc: "Create directories", category: "Files", status: "learned", note: "Solid — Session 1 (2026-12-29)" },
+    { id: "cmd-rm", cmd: "rm", desc: "Delete files (no Recycle Bin!)", category: "Files", status: "learned", note: "Solid — Session 1 (2026-12-29)" },
+    { id: "cmd-rmr", cmd: "rm -r", desc: "Delete directories and contents recursively", category: "Files", status: "learned", note: "Always check pwd first — Session 1" },
+    { id: "cmd-nproc", cmd: "nproc", desc: "Show total CPU cores available (not currently used)", category: "System Info", status: "learned", note: "Solid — Session 1 (2026-12-29)" },
+    { id: "cmd-dfh", cmd: "df -h", desc: "Check disk space in human-readable format (GB/MB)", category: "System Info", status: "learned", note: "Solid — Session 1 (2026-12-29)" },
+    { id: "cmd-cat", cmd: "cat <filename>", desc: "Display file contents in the terminal", category: "Files", status: "learned", note: "Solid — Session 1 (2026-12-29)" },
+
+    { id: "rev-lspwd", cmd: "ls vs pwd", desc: "ls lists contents inside a folder; pwd prints which folder you are currently in", category: "Review", status: "review", note: "Needs Review — Session 1 correction" },
+    { id: "rev-cdup", cmd: "cd ../..", desc: "Move up 2 directories (cd ../ moves up only 1)", category: "Review", status: "review", note: "Needs Review — Session 1 correction" },
+    { id: "rev-top", cmd: "top (press q)", desc: "Shows live CPU/memory/processes — press q (not Enter) to quit", category: "Review", status: "review", note: "Needs Review — Session 1 correction" },
+    { id: "rev-vi", cmd: "vi <file> -> i -> Esc -> :wq", desc: "Insert mode, type, Esc, lowercase :wq, Enter (avoids E492)", category: "Review", status: "review", note: "Needs Review — Session 1 correction" },
+    { id: "rev-tilde", cmd: "~ (e.g. :w ~/file)", desc: "Home folder shortcut — avoids E212 permission error in /home", category: "Review", status: "review", note: "Needs Review — Session 1 correction" },
+
+    { id: "nxt-cp", cmd: "cp", desc: "Copy files or directories (use -r for folders)", category: "Up Next", status: "next", note: "Next topic to learn" },
+    { id: "nxt-mv", cmd: "mv", desc: "Move or rename files and directories", category: "Up Next", status: "next", note: "Next topic to learn" },
+    { id: "nxt-free", cmd: "free -h", desc: "Check total, used, and available RAM in human-readable units", category: "Up Next", status: "next", note: "Next topic to learn" },
+    { id: "nxt-grep", cmd: "grep", desc: "Search text patterns inside files or piped command output", category: "Up Next", status: "next", note: "Next topic to learn" },
+    { id: "nxt-chmod", cmd: "chmod", desc: "Change file/directory read, write, and execute permissions", category: "Up Next", status: "next", note: "Next topic to learn" }
+  ],
+
+  practiceHighlights: [
+    "Practiced creating and editing a file in vi/vim (nandyala) inside WSL Ubuntu",
+    "Resolved Vim error E492 (uppercase :WQ instead of lowercase :wq)",
+    "Resolved permission error E212 (\"Can't open file for writing\") caused by being in /home instead of home folder (~ / /home/prashanth)"
+  ],
+
+  checkInLog: [
+    {
+      date: "2026-12-29",
+      title: "Session 1 — Linux Basics, Navigation, System Info & Vim (WSL Ubuntu)",
+      score: "9.5 / 12 (Bonus skipped)",
+      summary:
+        "Marked 9 solid commands as Completed/Learned (pwd, ls, ls -ltr, mkdir, rm, rm -r, nproc, df -h, cat <filename>), practiced vi/vim (nandyala) in WSL Ubuntu resolving E492 and E212, flagged 5 items as Needs Review, and queued cp, mv, free -h, grep, chmod + quick re-quiz."
+    },
+    {
+      date: "2026-12-29",
+      title: "Kickoff — Resume Review & Career Transition Audit",
+      score: "Baseline",
+      summary:
+        "Completed resume review, defined transition target (Cloud / Platform / DevOps), audited skill gaps from scratch, and started Stage 1A (Linux) via YouTube."
+    }
+  ],
+
+  quizQuestions: [
+    {
+      id: "q1",
+      reviewId: "rev-cdup",
+      prompt: "You are in /home/prashanth/projects/linux. Which command moves you UP two directories to /home/prashanth?",
+      options: ["cd ../", "cd ../..", "cd /home", "pwd ../.."],
+      answer: 1,
+      explain: "Each '..' represents one parent directory. 'cd ../' goes up 1 level; 'cd ../..' goes up 2 levels."
+    },
+    {
+      id: "q2",
+      reviewId: "rev-top",
+      prompt: "You opened `top` to monitor live CPU and memory usage. How do you exit it cleanly?",
+      options: ["Press Enter", "Type :wq and press Enter", "Press q", "Press Esc twice"],
+      answer: 2,
+      explain: "`top` stays open continuously — pressing lowercase `q` exits immediately."
+    },
+    {
+      id: "q3",
+      reviewId: "rev-vi",
+      prompt: "You finished editing a file in Vim insert mode. Which exact sequence saves and exits without triggering E492?",
+      options: ["Esc -> :WQ -> Enter", "Esc -> :wq -> Enter", "Ctrl+S -> :quit", "Enter -> :w! -> q"],
+      answer: 1,
+      explain: "Vim commands are case-sensitive. Always press Esc first, then lowercase `:wq`, then Enter."
+    },
+    {
+      id: "q4",
+      reviewId: "rev-tilde",
+      prompt: "You see Vim error E212 (\"Can't open file for writing\") while inside /home. Which shortcut writes safely inside your own home folder?",
+      options: [":w /file", ":w ../file", ":w ~/file", ":save home/file"],
+      answer: 2,
+      explain: "`~` expands to your user's home directory (e.g., `/home/prashanth`), where you have write permission."
+    },
+    {
+      id: "q5",
+      reviewId: "rev-lspwd",
+      prompt: "Which pair correctly distinguishes `ls` from `pwd`?",
+      options: [
+        "ls shows your current path; pwd lists files inside it",
+        "ls lists files/folders inside a directory; pwd prints your current directory path",
+        "Both do the exact same thing",
+        "pwd deletes empty directories; ls creates them"
+      ],
+      answer: 1,
+      explain: "`pwd` = Print Working Directory (where you are); `ls` = List (what's inside)."
+    }
+  ]
+};
