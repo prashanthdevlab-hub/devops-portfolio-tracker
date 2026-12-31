@@ -108,7 +108,7 @@
       stage.tasks.forEach((t) => {
         const checked = t.id in state.tasks ? state.tasks[t.id] : t.done;
         if (checked) {
-          const d = state.taskDates[t.id] || DATA.metrics.startedDate;
+          const d = state.taskDates[t.id] || t.doneDate || DATA.metrics.startedDate;
           ensure(d).tasks += 1;
         }
       });

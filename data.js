@@ -20,8 +20,8 @@ window.SITE_DATA = {
 
   metrics: {
     startedDate: "2026-12-29",
-    latestQuizLabel: "9.5 / 12",
-    latestQuizNote: "Bonus skipped · Session 1",
+    latestQuizLabel: "12 / 16",
+    latestQuizNote: "75% · Total Mastery Quiz (Bonus attempted)",
     dailyGoal: 10
   },
 
@@ -147,7 +147,7 @@ window.SITE_DATA = {
       status: "in_progress",
       subtitle: "WSL Ubuntu active · Learning from scratch via YouTube + hands-on labs",
       tasks: [
-        { id: "s1-fs", label: "Filesystem & navigation (pwd, ls -la, cd, mkdir, cp, mv, rm)", done: false },
+        { id: "s1-fs", label: "Filesystem & navigation (pwd, ls -la, cd, mkdir, cp, mv, rm)", done: true, doneDate: "2026-12-31" },
         { id: "s1-view", label: "Viewing & writing files (cat, less, head, tail -f, >, >>)", done: false },
         { id: "s1-perm", label: "Users, groups, permissions & sudo (chmod, chown, rwx, 644/755/600)", done: false },
         { id: "s1-pipes", label: "Pipes, redirection & text tools (|, grep, awk, sed, cut, sort, wc, find)", done: false },
@@ -245,19 +245,21 @@ window.SITE_DATA = {
     { id: "cmd-dfh", cmd: "df -h", desc: "Check disk space in human-readable format (GB/MB)", category: "System Info", status: "learned", learnedDate: "2026-12-29", note: "Solid — Session 1 (2026-12-29)" },
     { id: "cmd-cat", cmd: "cat <filename>", desc: "Display file contents in the terminal", category: "Files", status: "learned", learnedDate: "2026-12-29", note: "Solid — Session 1 (2026-12-29)" },
 
-    { id: "rev-lspwd", cmd: "ls vs pwd", desc: "ls lists contents inside a folder; pwd prints which folder you are currently in", category: "Review", status: "review", note: "Needs Review — Session 1 correction" },
-    { id: "rev-cdup", cmd: "cd ../..", desc: "Move up 2 directories (cd ../ moves up only 1)", category: "Review", status: "review", note: "Needs Review — Session 1 correction" },
-    { id: "rev-top", cmd: "top (press q)", desc: "Shows live CPU/memory/processes — press q (not Enter) to quit", category: "Review", status: "review", note: "Needs Review — Session 1 correction" },
-    { id: "rev-vi", cmd: "vi <file> -> i -> Esc -> :wq", desc: "Write inside a file, Esc, lowercase :wq, Enter (avoids E492)", category: "Vim / Files", status: "learned", learnedDate: "2026-12-31", note: "Upgraded from Needs Review — Session 2 (2026-12-31)" },
+    { id: "rev-lspwd", cmd: "ls vs pwd", desc: "ls lists contents inside a folder; pwd prints which folder you are currently in", category: "Navigation", status: "learned", learnedDate: "2026-12-31", note: "Upgraded to Completed — nailed Q2 on Total Mastery Quiz (2026-12-31)" },
+    { id: "rev-cdup", cmd: "cd ../..", desc: "Move up 2 directories (keep space after cd! cd../.. fails)", category: "Review", status: "review", note: "Needs Review — missing space in quiz Q4" },
+    { id: "rev-top", cmd: "top (press q)", desc: "Shows live CPU/memory/processes — press lowercase q (NOT Esc/Enter) to quit", category: "Review", status: "review", note: "Needs Review — missed twice (answered Esc in Q10)" },
+    { id: "rev-vi", cmd: "vi <file> -> i -> Esc -> :wq", desc: "Write inside a file, Esc, lowercase :wq, Enter (exits to terminal)", category: "Vim / Files", status: "learned", learnedDate: "2026-12-31", note: "Upgraded from Needs Review — Session 2 (2026-12-31)" },
     { id: "cmd-vi-qbang", cmd: ":q!", desc: "Exit vi/vim without saving changes", category: "Vim / Files", status: "learned", learnedDate: "2026-12-31", note: "Learned — Session 2 (2026-12-31)" },
     { id: "cmd-run-sh", cmd: "./script.sh", desc: "Execute a shell script after granting execute permission (chmod +x)", category: "Scripting", status: "learned", learnedDate: "2026-12-31", note: "Learned — Session 2 (2026-12-31)" },
-    { id: "rev-tilde", cmd: "~ (e.g. :w ~/file)", desc: "Home folder shortcut — avoids E212 permission error in /home", category: "Review", status: "review", note: "Needs Review — Session 1 correction" },
+    { id: "rev-tilde", cmd: "~ (e.g. :w ~/file)", desc: "Home folder shortcut — writes to /home/prashanth without touching /home perms", category: "Review", status: "review", note: "Needs Review — do NOT use chmod 444 home (Q15)" },
+    { id: "rev-e492-e212", cmd: "E492 vs E212", desc: "E492 = uppercase :WQ typo (fix: :wq); E212 = permission error in /home", category: "Review", status: "review", note: "Needs Review — mixed up in quiz Q14" },
+    { id: "rev-chmod-777", cmd: "chmod +x (never 777)", desc: "Use chmod +x deploy.sh (or 755/700), then ./deploy.sh — never 777", category: "Review", status: "review", note: "Needs Review — security risk flagged in quiz Q16" },
 
-    { id: "nxt-cp", cmd: "cp", desc: "Copy files or directories (use -r for folders)", category: "Up Next", status: "next", note: "Next topic to learn" },
-    { id: "nxt-mv", cmd: "mv", desc: "Move or rename files and directories", category: "Up Next", status: "next", note: "Next topic to learn" },
+    { id: "nxt-cp", cmd: "cp", desc: "Copy files or directories (use -r for folders)", category: "Up Next", status: "next", note: "Confirm individually with quick lab" },
+    { id: "nxt-mv", cmd: "mv", desc: "Move or rename files and directories", category: "Up Next", status: "next", note: "Confirm individually with quick lab" },
     { id: "nxt-free", cmd: "free -h", desc: "Check total, used, and available RAM in human-readable units", category: "Up Next", status: "next", note: "Next topic to learn" },
     { id: "nxt-grep", cmd: "grep", desc: "Search text patterns inside files or piped command output", category: "Up Next", status: "next", note: "Next topic to learn" },
-    { id: "nxt-chmod", cmd: "chmod", desc: "Change file/directory read, write, and execute permissions", category: "Permissions", status: "learned", learnedDate: "2026-12-31", note: "Learned — Session 2 (2026-12-31)" }
+    { id: "nxt-chmod", cmd: "chmod", desc: "Change file/directory read, write, and execute permissions (prefer +x / 755 over 777)", category: "Permissions", status: "learned", learnedDate: "2026-12-31", note: "Learned — Session 2 (2026-12-31)" }
   ],
 
   practiceHighlights: [
@@ -270,10 +272,17 @@ window.SITE_DATA = {
   checkInLog: [
     {
       date: "2026-12-31",
-      title: "Session 2 — Permissions (chmod), Vim Save/Exit & Shell Script Execution",
-      score: "Quiz pending",
+      title: "Total Mastery Quiz (Sessions 1 + 2) & Filesystem Milestone",
+      score: "12 / 16 (75%)",
       summary:
-        "Learned chmod, writing/saving inside a file (vi :wq — upgraded from Needs Review), exiting without saving (:q!), and executing shell scripts (./script.sh). Reinforced mkdir and cat. Daily: 4/10 target (40%), 4/21 pool (19%); Cumulative: 13/21 (62%)."
+        "Scored 12/16 (75%) + bonus attempted. Marked Filesystem & navigation completed (1/29 = 3%). Upgraded ls vs pwd to Completed. Review flags: cd ../.. (space), top (press q, not Esc), E492 vs E212, ~ shortcut (not chmod 444 home), and chmod +x (never 777)."
+    },
+    {
+      date: "2026-12-31",
+      title: "Session 2 — Permissions (chmod), Vim Save/Exit & Shell Script Execution",
+      score: "Quiz completed (12 / 16)",
+      summary:
+        "Learned chmod, writing/saving inside a file (vi :wq — upgraded from Needs Review), exiting without saving (:q!), and executing shell scripts (./script.sh). Reinforced mkdir and cat."
     },
     {
       date: "2026-12-29",
