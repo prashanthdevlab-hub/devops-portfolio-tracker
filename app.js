@@ -5,7 +5,7 @@
   const STORAGE_KEY = "prashanth_devops_hub_v1";
 
   const defaultState = {
-    theme: "dark",
+    theme: "light",
     dailyGoal: DATA.metrics.dailyGoal || 10,
     tasks: {},
     taskDates: {},
@@ -29,7 +29,7 @@
       if (!raw) return structuredClone(defaultState);
       const parsed = JSON.parse(raw);
       return {
-        theme: parsed.theme === "light" ? "light" : "dark",
+        theme: parsed.theme === "dark" ? "dark" : "light",
         dailyGoal: Number(parsed.dailyGoal) > 0 ? Math.min(50, Number(parsed.dailyGoal)) : defaultState.dailyGoal,
         tasks: parsed.tasks || {},
         taskDates: parsed.taskDates || {},
@@ -148,8 +148,9 @@
   }
 
   function applyTheme() {
-    document.body.classList.toggle("light", state.theme === "light");
-    document.getElementById("btn-theme").textContent = state.theme === "light" ? "Dark" : "Light";
+    document.body.classList.toggle("dark", state.theme === "dark");
+    document.body.classList.toggle("light", state.theme !== "dark");
+    document.getElementById("btn-theme").textContent = state.theme === "dark" ? "Light mode" : "Dark mode";
   }
 
   function switchTab(tabId) {
@@ -189,14 +190,19 @@
   function renderStats() {
     const p = computeProgress();
     const quizInfo = parseQuizPct(DATA.metrics.latestQuizLabel);
+    const cmdPoolPct = Math.round((p.learnedCmds / DATA.commands.length) * 100);
     document.getElementById("stat-roadmap-pct").textContent = p.pct + "%";
     document.getElementById("stat-roadmap-bar").style.width = p.pct + "%";
     document.getElementById("stat-roadmap-count").textContent = `${p.done} / ${p.total} tasks complete`;
     document.getElementById("stat-cmd-learned").textContent = String(p.learnedCmds);
-    document.getElementById("stat-cmd-sub").textContent = `${Math.round((p.learnedCmds / DATA.commands.length) * 100)}% of Stage 1A pool (${p.learnedCmds} / ${DATA.commands.length})`;
+    document.getElementById("stat-cmd-sub").textContent = `${cmdPoolPct}% of Stage 1A pool (${p.learnedCmds} / ${DATA.commands.length})`;
     document.getElementById("stat-cmd-review").textContent = String(p.reviewCmds);
     document.getElementById("stat-quiz-score").textContent = quizInfo ? `${DATA.metrics.latestQuizLabel} (${quizInfo.pct}%)` : DATA.metrics.latestQuizLabel;
     document.getElementById("stat-quiz-note").textContent = DATA.metrics.latestQuizNote;
+    const utilLinux = document.getElementById("util-linux-stat");
+    const utilQuiz = document.getElementById("util-quiz-stat");
+    if (utilLinux) utilLinux.textContent = `Linux: ${cmdPoolPct}%`;
+    if (utilQuiz) utilQuiz.textContent = quizInfo ? `Quiz: ${DATA.metrics.latestQuizLabel} (${quizInfo.pct}%)` : `Quiz: ${DATA.metrics.latestQuizLabel}`;
 
     const nextEl = document.getElementById("overview-next");
     nextEl.innerHTML = p.nextCmds.length
@@ -284,10 +290,10 @@
   }
 
   function renderOverview() {
-    document.getElementById("brand-initials").textContent = DATA.profile.initials;
-    document.getElementById("brand-name").textContent = DATA.profile.name;
-    document.getElementById("hero-name").textContent = DATA.profile.name;
+    document.getElementById("brand-name").textContent = "prashanth";
     document.getElementById("hero-summary").textContent = DATA.profile.summary;
+    const footerName = document.getElementById("footer-name");
+    if (footerName) footerName.textContent = DATA.profile.name;
     document.getElementById("overview-practice").innerHTML = DATA.practiceHighlights
       .map((item) => `<li>${esc(item)}</li>`)
       .join("");
@@ -576,6 +582,43 @@
 
     document.getElementById("btn-export-md").addEventListener("click", exportMarkdown);
     document.getElementById("btn-print-resume").addEventListener("click", () => window.print());
+
+    const quickSearchBtn = document.getElementById("btn-quick-search");
+    if (quickSearchBtn) {
+      quickSearchBtn.addEventListener("click", () => {
+        switchTab("commands");
+        setTimeout(() => document.getElementById("cmd-search").focus(), 40);
+      });
+    }
+
+    const floatingLogBtn = document.getElementById("btn-floating-log");
+    if (floatingLogBtn) {
+      floatingLogBtn.addEventListener("click", () => {
+        switchTab("tracker");
+        const el = document.getElementById("log-session-card");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    const heroToggleBtn = document.getElementById("btn-hero-toggle");
+    const heroTerminal = document.getElementById("hero-terminal");
+    const heroToggleIcon = document.getElementById("hero-toggle-icon");
+    const heroPhoto = document.getElementById("hero-photo");
+    if (heroPhoto) {
+      heroPhoto.addEventListener("error", () => {
+        heroPhoto.style.display = "none";
+        if (heroTerminal) heroTerminal.hidden = false;
+        if (heroToggleIcon) heroToggleIcon.textContent = ">_";
+      });
+    }
+    if (heroToggleBtn && heroTerminal) {
+      heroToggleBtn.addEventListener("click", () => {
+        const showTerm = heroTerminal.hidden;
+        heroTerminal.hidden = !showTerm;
+        heroToggleBtn.setAttribute("aria-pressed", String(showTerm));
+        if (heroToggleIcon) heroToggleIcon.textContent = showTerm ? "▶" : "||";
+      });
+    }
 
     document.getElementById("roadmap-container").addEventListener("click", (e) => {
       const toggle = e.target.closest("[data-toggle-stage]");
