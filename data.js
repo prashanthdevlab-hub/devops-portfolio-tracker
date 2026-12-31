@@ -248,23 +248,33 @@ window.SITE_DATA = {
     { id: "rev-lspwd", cmd: "ls vs pwd", desc: "ls lists contents inside a folder; pwd prints which folder you are currently in", category: "Review", status: "review", note: "Needs Review — Session 1 correction" },
     { id: "rev-cdup", cmd: "cd ../..", desc: "Move up 2 directories (cd ../ moves up only 1)", category: "Review", status: "review", note: "Needs Review — Session 1 correction" },
     { id: "rev-top", cmd: "top (press q)", desc: "Shows live CPU/memory/processes — press q (not Enter) to quit", category: "Review", status: "review", note: "Needs Review — Session 1 correction" },
-    { id: "rev-vi", cmd: "vi <file> -> i -> Esc -> :wq", desc: "Insert mode, type, Esc, lowercase :wq, Enter (avoids E492)", category: "Review", status: "review", note: "Needs Review — Session 1 correction" },
+    { id: "rev-vi", cmd: "vi <file> -> i -> Esc -> :wq", desc: "Write inside a file, Esc, lowercase :wq, Enter (avoids E492)", category: "Vim / Files", status: "learned", learnedDate: "2026-12-31", note: "Upgraded from Needs Review — Session 2 (2026-12-31)" },
+    { id: "cmd-vi-qbang", cmd: ":q!", desc: "Exit vi/vim without saving changes", category: "Vim / Files", status: "learned", learnedDate: "2026-12-31", note: "Learned — Session 2 (2026-12-31)" },
+    { id: "cmd-run-sh", cmd: "./script.sh", desc: "Execute a shell script after granting execute permission (chmod +x)", category: "Scripting", status: "learned", learnedDate: "2026-12-31", note: "Learned — Session 2 (2026-12-31)" },
     { id: "rev-tilde", cmd: "~ (e.g. :w ~/file)", desc: "Home folder shortcut — avoids E212 permission error in /home", category: "Review", status: "review", note: "Needs Review — Session 1 correction" },
 
     { id: "nxt-cp", cmd: "cp", desc: "Copy files or directories (use -r for folders)", category: "Up Next", status: "next", note: "Next topic to learn" },
     { id: "nxt-mv", cmd: "mv", desc: "Move or rename files and directories", category: "Up Next", status: "next", note: "Next topic to learn" },
     { id: "nxt-free", cmd: "free -h", desc: "Check total, used, and available RAM in human-readable units", category: "Up Next", status: "next", note: "Next topic to learn" },
     { id: "nxt-grep", cmd: "grep", desc: "Search text patterns inside files or piped command output", category: "Up Next", status: "next", note: "Next topic to learn" },
-    { id: "nxt-chmod", cmd: "chmod", desc: "Change file/directory read, write, and execute permissions", category: "Up Next", status: "next", note: "Next topic to learn" }
+    { id: "nxt-chmod", cmd: "chmod", desc: "Change file/directory read, write, and execute permissions", category: "Permissions", status: "learned", learnedDate: "2026-12-31", note: "Learned — Session 2 (2026-12-31)" }
   ],
 
   practiceHighlights: [
-    "Practiced creating and editing a file in vi/vim (nandyala) inside WSL Ubuntu",
+    "Session 2 (2026-12-31): Practiced chmod permissions, writing/saving in a file (:wq), quitting without saving (:q!), executing a shell script, plus mkdir and cat",
+    "Session 1 (2026-12-29): Practiced creating and editing a file in vi/vim (nandyala) inside WSL Ubuntu",
     "Resolved Vim error E492 (uppercase :WQ instead of lowercase :wq)",
     "Resolved permission error E212 (\"Can't open file for writing\") caused by being in /home instead of home folder (~ / /home/prashanth)"
   ],
 
   checkInLog: [
+    {
+      date: "2026-12-31",
+      title: "Session 2 — Permissions (chmod), Vim Save/Exit & Shell Script Execution",
+      score: "Quiz pending",
+      summary:
+        "Learned chmod, writing/saving inside a file (vi :wq — upgraded from Needs Review), exiting without saving (:q!), and executing shell scripts (./script.sh). Reinforced mkdir and cat. Daily: 4/10 target (40%), 4/21 pool (19%); Cumulative: 13/21 (62%)."
+    },
     {
       date: "2026-12-29",
       title: "Session 1 — Linux Basics, Navigation, System Info & Vim (WSL Ubuntu)",
