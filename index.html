@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nandyala Prashanth — DevOps Portfolio &amp; Learning Tracker</title>
+  <title>Nandyala Prashanth — DevOps Portfolio &amp; Cloud Learning Hub</title>
+  <meta name="description" content="Personal DevOps, Cloud, and Platform Engineering portfolio and live 7-stage learning tracker for Nandyala Prashanth." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="light">
-  <!-- Thin Top Utility Bar (echoes enterprise cloud console header) -->
+  <!-- Top Dark Utility Bar -->
   <div class="utility-bar no-print">
     <div class="utility-inner">
       <div class="utility-left">
@@ -15,19 +16,19 @@
           <span class="grid-icon" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
           <span>NP DevOps Hub</span>
         </button>
-        <span class="utility-pill">Private · Local</span>
+        <span class="utility-pill">Public Portfolio</span>
       </div>
       <div class="utility-right">
         <span class="utility-stat" id="util-linux-stat">Linux: 61%</span>
         <span class="utility-stat" id="util-quiz-stat">Quiz: 12/16 (75%)</span>
         <button class="utility-link" id="btn-export-md" type="button">Export MD</button>
         <button class="utility-link" id="btn-theme" type="button" title="Toggle light/dark theme">Dark mode</button>
-        <span class="utility-ring" aria-hidden="true" title="Local workspace active"></span>
+        <span class="utility-ring" aria-hidden="true" title="Static site active"></span>
       </div>
     </div>
   </div>
 
-  <!-- Clean Main White Navigation Bar -->
+  <!-- Sticky White Primary Navigation -->
   <header class="topbar no-print">
     <div class="topbar-inner">
       <div class="brand-group">
@@ -55,258 +56,430 @@
     </div>
   </header>
 
-  <!-- Floating Right-Edge Action Tab -->
+  <!-- Floating Right-Edge Quick Tab -->
   <button class="floating-side-tab no-print" id="btn-floating-log" type="button" title="Log a new study session">
     Log session
   </button>
 
-  <main class="container">
-    <!-- OVERVIEW -->
+  <main>
+    <!-- OVERVIEW: FULL MULTI-SECTION LANDING PAGE -->
     <section id="view-overview" class="view active" aria-label="Overview">
-      <div class="hero-stage">
-        <!-- Left White Content Card -->
-        <div class="hero-card">
-          <div class="hero-kicker">
-            <span class="dot-blue" aria-hidden="true"></span>
-            <span id="hero-kicker-text">Cloud · Platform · DevOps Transition</span>
-          </div>
-          <h1 id="hero-headline">Build real DevOps &amp; Cloud systems with confidence</h1>
-          <p id="hero-summary"></p>
-          <div class="hero-actions">
-            <button class="btn-solid-dark btn-lg" data-jump="commands" type="button">Open Command Lab</button>
-            <button class="btn-outline btn-lg" data-jump="tracker" type="button">View 7-Stage Roadmap</button>
-          </div>
-        </div>
-
-        <!-- Right Visual Collage with Signature Geometric Accents -->
-        <div class="hero-visual-wrap">
-          <div class="geo-blue-square" aria-hidden="true">
-            <span class="geo-circle-black"></span>
-          </div>
-
-          <div class="hero-media-frame">
-            <img
-              id="hero-photo"
-              src="assets/hero-workspace.jpg"
-              alt="Overhead view of a sunlit modern software and DevOps workspace"
-              class="hero-photo"
-            />
-            <div class="hero-terminal-overlay" id="hero-terminal" hidden aria-label="Latest learning session snapshot">
-              <div class="terminal-dots"><span></span><span></span><span></span></div>
-              <div><span class="t-prompt">prashanth@wsl:~$</span> pwd</div>
-              <div class="t-dim">/home/prashanth</div>
-              <div><span class="t-prompt">prashanth@wsl:~$</span> ls -ltr labs</div>
-              <div class="t-ok">-rwxr-xr-x hi.sh &nbsp;# chmod +x (never 777)</div>
-              <div><span class="t-prompt">prashanth@wsl:~$</span> quiz --total</div>
-              <div class="t-ok">Score: 12 / 16 (75%) · 1/29 roadmap</div>
-              <div><span class="t-prompt">prashanth@wsl:~$</span> next --linux</div>
-              <div class="t-warn">cp  mv  free -h  grep  |  top(q)</div>
+      <!-- Band 1: Hero -->
+      <div class="band-hero">
+        <div class="wrap">
+          <div class="hero-stage">
+            <div class="hero-card">
+              <div class="hero-kicker">
+                <span class="dot-blue" aria-hidden="true"></span>
+                <span>Cloud · Platform · DevOps Transition</span>
+              </div>
+              <h1>Build real DevOps &amp; Cloud systems with confidence</h1>
+              <p id="hero-summary"></p>
+              <div class="hero-actions">
+                <button class="btn-solid-dark btn-lg" data-jump="commands" type="button">Open Command Lab</button>
+                <button class="btn-outline btn-lg" data-jump="tracker" type="button">View 7-Stage Roadmap</button>
+              </div>
             </div>
 
-            <button
-              class="media-toggle-btn"
-              id="btn-hero-toggle"
-              type="button"
-              title="Toggle between workspace photo and WSL terminal snapshot"
-              aria-pressed="false"
-            >
-              <span id="hero-toggle-icon" aria-hidden="true">||</span>
+            <div class="hero-visual-wrap">
+              <div class="geo-blue-square" aria-hidden="true">
+                <span class="geo-circle-black"></span>
+              </div>
+
+              <div class="hero-media-frame">
+                <img
+                  id="hero-photo"
+                  src="assets/hero-workspace.jpg"
+                  alt="Overhead view of a sunlit modern software and DevOps workspace"
+                  class="hero-photo"
+                />
+                <div class="hero-terminal-overlay" id="hero-terminal" hidden aria-label="Latest learning session snapshot">
+                  <div class="terminal-dots"><span></span><span></span><span></span></div>
+                  <div><span class="t-prompt">prashanth@wsl:~$</span> pwd</div>
+                  <div class="t-dim">/home/prashanth</div>
+                  <div><span class="t-prompt">prashanth@wsl:~$</span> ls -ltr labs</div>
+                  <div class="t-ok">-rwxr-xr-x hi.sh &nbsp;# chmod +x (never 777)</div>
+                  <div><span class="t-prompt">prashanth@wsl:~$</span> quiz --total</div>
+                  <div class="t-ok">Score: 12 / 16 (75%) · 1/29 roadmap</div>
+                  <div><span class="t-prompt">prashanth@wsl:~$</span> next --linux</div>
+                  <div class="t-warn">cp  mv  free -h  grep  |  top(q)</div>
+                </div>
+
+                <button
+                  class="media-toggle-btn"
+                  id="btn-hero-toggle"
+                  type="button"
+                  title="Toggle between workspace photo and WSL terminal snapshot"
+                  aria-pressed="false"
+                >
+                  <span id="hero-toggle-icon" aria-hidden="true">||</span>
+                </button>
+              </div>
+
+              <div class="geo-orange-square" aria-hidden="true">
+                <span class="geo-tri-dot"></span>
+                <span class="geo-tri-dot"></span>
+                <span class="geo-tri-dot"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editorial Highlight Strip (3-Column Quick Callouts) -->
+          <div class="promo-strip">
+            <button class="promo-card" type="button" data-jump="commands">
+              <span class="promo-eyebrow">Latest Quiz</span>
+              <span class="promo-title" id="promo-quiz">12 / 16 (75%) on Total Mastery Quiz</span>
+              <span class="promo-link">Review flagged answers →</span>
+            </button>
+            <button class="promo-card" type="button" id="promo-daily-btn">
+              <span class="promo-eyebrow">Daily Momentum</span>
+              <span class="promo-title" id="promo-daily">60% of today's goal (6 / 10 items)</span>
+              <span class="promo-link">See day-by-day breakdown →</span>
+            </button>
+            <button class="promo-card" type="button" data-jump="tracker">
+              <span class="promo-eyebrow">Current Stage</span>
+              <span class="promo-title" id="promo-stage">Stage 1A Linux · 14 / 23 cmds (61%)</span>
+              <span class="promo-link">Open 7-stage roadmap →</span>
             </button>
           </div>
+        </div>
+      </div>
 
-          <div class="geo-orange-square" aria-hidden="true">
-            <span class="geo-tri-dot"></span>
-            <span class="geo-tri-dot"></span>
-            <span class="geo-tri-dot"></span>
+      <!-- Band 2: Explore Skills & Platform Catalog (Left Rail + 3x2 Cards) -->
+      <div class="band-white">
+        <div class="wrap">
+          <div class="band-head">
+            <div>
+              <span class="section-kicker">Explore Capabilities</span>
+              <h2>Platform skills, tooling &amp; active learning tracks</h2>
+              <p class="section-sub">Filter domains just like a cloud service catalog — production tools alongside hands-on labs.</p>
+            </div>
+            <button class="btn-outline btn-sm" data-jump="portfolio" type="button">View full resume</button>
+          </div>
+
+          <div class="catalog-layout">
+            <div class="catalog-rail" id="catalog-rail" role="tablist" aria-label="Capability domains"></div>
+            <div class="catalog-grid" id="catalog-grid"></div>
           </div>
         </div>
       </div>
 
-      <!-- KPI Strip -->
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-label">Roadmap Progress</div>
-          <div class="stat-value" id="stat-roadmap-pct">0%</div>
-          <div class="progress-track"><div class="progress-fill" id="stat-roadmap-bar" style="width: 0%"></div></div>
-          <div class="stat-sub" id="stat-roadmap-count">0 / 0 tasks complete</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Commands Learned</div>
-          <div class="stat-value" id="stat-cmd-learned">0</div>
-          <div class="stat-sub" id="stat-cmd-sub">Linux Stage 1A</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Needs Review</div>
-          <div class="stat-value accent-orange" id="stat-cmd-review">0</div>
-          <div class="stat-sub">Flagged for re-quiz</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Latest Quiz Score</div>
-          <div class="stat-value accent-blue" id="stat-quiz-score">12 / 16</div>
-          <div class="stat-sub" id="stat-quiz-note">75% · Total Mastery Quiz</div>
+      <!-- Band 3: KPI Strip & Live Daily Learning Percentage -->
+      <div class="band-subtle" id="daily-section">
+        <div class="wrap">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Roadmap Progress</div>
+              <div class="stat-value" id="stat-roadmap-pct">0%</div>
+              <div class="progress-track"><div class="progress-fill" id="stat-roadmap-bar" style="width: 0%"></div></div>
+              <div class="stat-sub" id="stat-roadmap-count">0 / 0 tasks complete</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Commands Learned</div>
+              <div class="stat-value" id="stat-cmd-learned">0</div>
+              <div class="stat-sub" id="stat-cmd-sub">Linux Stage 1A</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Needs Review</div>
+              <div class="stat-value accent-orange" id="stat-cmd-review">0</div>
+              <div class="stat-sub">Flagged for re-quiz</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Latest Quiz Score</div>
+              <div class="stat-value accent-blue" id="stat-quiz-score">12 / 16</div>
+              <div class="stat-sub" id="stat-quiz-note">75% · Total Mastery Quiz</div>
+            </div>
+          </div>
+
+          <div class="card daily-card">
+            <div class="section-header" style="margin: 0 0 16px">
+              <div>
+                <h2 style="font-size: 1.2rem">Daily Learning Percentage</h2>
+                <p class="section-sub" id="daily-subtitle">Showing live progress for your latest active study day.</p>
+              </div>
+              <label class="goal-control" for="daily-goal-input">
+                <span>Daily target:</span>
+                <input class="goal-input" type="number" id="daily-goal-input" min="1" max="50" value="10" />
+                <span>items/day</span>
+              </label>
+            </div>
+
+            <div class="daily-meters" id="daily-meters"></div>
+
+            <div style="margin-top: 20px">
+              <h3 style="font-size: 0.92rem; margin-bottom: 10px">Day-by-Day Log (%)</h3>
+              <div id="daily-history"></div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Daily Learning Percentage -->
-      <div class="card daily-card" style="margin-bottom: 24px">
-        <div class="section-header" style="margin: 0 0 16px">
-          <div>
-            <h2 style="font-size: 1.15rem">Daily Learning Percentage</h2>
-            <p class="section-sub" id="daily-subtitle">Showing live progress for your latest active study day.</p>
+      <!-- Band 4: Dark Architectural Enterprise Spotlight -->
+      <div class="band-dark">
+        <div class="wrap">
+          <div class="dark-grid">
+            <div>
+              <span class="section-kicker light">Enterprise Background</span>
+              <h2>4.5 years running developer platforms in production</h2>
+              <p class="dark-lead">
+                From GitHub Enterprise Managed Users (EMU) and Okta/AD governance to JFrog Artifactory proxies,
+                Xray scanning, and end-to-end CI/CD root-cause troubleshooting at Cognizant — now adding deep
+                hands-on Linux, AWS, Terraform, and Kubernetes engineering.
+              </p>
+              <div class="hero-actions">
+                <button class="btn-light btn-lg" data-jump="portfolio" type="button">Explore Experience</button>
+                <a class="btn-dark-ghost btn-lg" href="https://github.com/prashanthdevlab-hub" target="_blank" rel="noreferrer">GitHub Profile</a>
+              </div>
+            </div>
+
+            <div class="dark-metrics">
+              <div class="dark-stat-card">
+                <div class="dark-stat-num">4.5+ yrs</div>
+                <div class="dark-stat-label">Cognizant experience across System Eng, JSE, Programmer Analyst &amp; App Ops</div>
+              </div>
+              <div class="dark-stat-card">
+                <div class="dark-stat-num">GAR → Xray</div>
+                <div class="dark-stat-label">Replaced manual image pushes with cached, security-scanned Docker proxy pulls</div>
+              </div>
+              <div class="dark-stat-card">
+                <div class="dark-stat-num">6 Groups</div>
+                <div class="dark-stat-label">Audited stalled AD service-account ticket routing &amp; proposed clear escalation flow</div>
+              </div>
+              <div class="dark-stat-card">
+                <div class="dark-stat-num">7 Stages</div>
+                <div class="dark-stat-label">Structured public build journey: Linux → Bash/Python → Docker → Actions → AWS → Terraform → K8s</div>
+              </div>
+            </div>
           </div>
-          <label class="goal-control" for="daily-goal-input">
-            <span>Daily target:</span>
-            <input class="goal-input" type="number" id="daily-goal-input" min="1" max="50" value="10" />
-            <span>items/day</span>
-          </label>
-        </div>
-
-        <div class="daily-meters" id="daily-meters"></div>
-
-        <div style="margin-top: 20px">
-          <h3 style="font-size: 0.9rem; margin-bottom: 10px">Day-by-Day Log (%)</h3>
-          <div id="daily-history"></div>
         </div>
       </div>
 
-      <div class="two-col">
-        <div class="card">
-          <h3>Hands-On Practice Highlights</h3>
-          <ul class="list-clean" id="overview-practice"></ul>
-          <div style="margin-top: 16px">
-            <h3 style="font-size: 0.92rem">Up Next in Linux</h3>
-            <div class="tag-list" id="overview-next"></div>
+      <!-- Band 5: Featured Projects & Case Studies -->
+      <div class="band-white">
+        <div class="wrap">
+          <div class="band-head">
+            <div>
+              <span class="section-kicker">Featured Builds &amp; Case Studies</span>
+              <h2>Hands-on work shipped and planned next</h2>
+              <p class="section-sub">Real enterprise contributions alongside upcoming Terraform, AWS, and Kubernetes showcase repos.</p>
+            </div>
+            <button class="btn-outline btn-sm" data-jump="portfolio" type="button">See all projects</button>
+          </div>
+
+          <div class="case-grid" id="overview-cases"></div>
+        </div>
+      </div>
+
+      <!-- Band 6: Practice Highlights & Check-In Log -->
+      <div class="band-subtle">
+        <div class="wrap">
+          <div class="two-col">
+            <div class="card">
+              <h3>Hands-On Practice Highlights</h3>
+              <ul class="list-clean" id="overview-practice"></ul>
+              <div style="margin-top: 16px">
+                <h3 style="font-size: 0.92rem">Up Next in Linux</h3>
+                <div class="tag-list" id="overview-next"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Recent Check-In Log</h3>
+              <div id="overview-logs"></div>
+            </div>
           </div>
         </div>
+      </div>
 
-        <div class="card">
-          <h3>Recent Check-In Log</h3>
-          <div id="overview-logs"></div>
+      <!-- Band 7: Bottom CTA Banner -->
+      <div class="band-white">
+        <div class="wrap">
+          <div class="cta-banner">
+            <div>
+              <span class="section-kicker">Keep Building</span>
+              <h2>Follow every command, quiz &amp; milestone in one place</h2>
+              <p class="section-sub">Test yourself on the 5 review items or export a clean Markdown/PDF snapshot anytime.</p>
+            </div>
+            <div class="hero-actions">
+              <button class="btn-solid-dark btn-lg" data-jump="commands" type="button">Start Quick Re-Quiz</button>
+              <button class="btn-outline btn-lg" data-jump="portfolio" type="button">Open Printable Resume</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ROADMAP TRACKER -->
     <section id="view-tracker" class="view" aria-label="7-Stage Learning Roadmap">
-      <div class="section-header" style="margin-top: 0">
-        <div>
-          <h2>7-Stage DevOps / Cloud / Platform Roadmap</h2>
-          <p class="section-sub">Check items off as you build hands-on proof. Saved automatically in your browser.</p>
-        </div>
-        <div style="display: flex; gap: 8px">
-          <button class="btn-outline btn-sm" id="btn-expand-all" type="button">Expand All</button>
-          <button class="btn-outline btn-sm" id="btn-reset-data" type="button">Reset Saved State</button>
-        </div>
-      </div>
-
-      <div id="roadmap-container"></div>
-
-      <div class="card" id="log-session-card" style="margin-top: 22px">
-        <h3>Add Check-In / Session Log</h3>
-        <form id="log-form">
-          <div class="form-grid-4">
-            <input class="form-input" type="date" id="log-date" required />
-            <input class="form-input" type="text" id="log-title" placeholder="Topic (e.g., Linux Session 3 — cp, mv, free -h, grep)" required />
-            <input class="form-input" type="text" id="log-score" placeholder="Quiz (e.g., 10/10)" />
-            <input class="form-input" type="number" min="0" max="100" id="log-learned-count" placeholder="Items learned" />
+      <div class="wrap page-pad">
+        <div class="section-header" style="margin-top: 0">
+          <div>
+            <h2>7-Stage DevOps / Cloud / Platform Roadmap</h2>
+            <p class="section-sub">Check items off as you build hands-on proof. Saved automatically in your browser.</p>
           </div>
-          <textarea class="form-textarea" id="log-summary" placeholder="What clicked, what you built in WSL Ubuntu, and what to review next..." required></textarea>
-          <button class="btn-solid-dark btn-sm" type="submit">Save Check-In</button>
-        </form>
-        <div id="tracker-logs" style="margin-top: 16px"></div>
+          <div style="display: flex; gap: 8px">
+            <button class="btn-outline btn-sm" id="btn-expand-all" type="button">Expand All</button>
+            <button class="btn-outline btn-sm" id="btn-reset-data" type="button">Reset Saved State</button>
+          </div>
+        </div>
+
+        <div id="roadmap-container"></div>
+
+        <div class="card" id="log-session-card" style="margin-top: 22px">
+          <h3>Add Check-In / Session Log</h3>
+          <form id="log-form">
+            <div class="form-grid-4">
+              <input class="form-input" type="date" id="log-date" required />
+              <input class="form-input" type="text" id="log-title" placeholder="Topic (e.g., Linux Session 3 — cp, mv, free -h, grep)" required />
+              <input class="form-input" type="text" id="log-score" placeholder="Quiz (e.g., 10/10)" />
+              <input class="form-input" type="number" min="0" max="100" id="log-learned-count" placeholder="Items learned" />
+            </div>
+            <textarea class="form-textarea" id="log-summary" placeholder="What clicked, what you built in WSL Ubuntu, and what to review next..." required></textarea>
+            <button class="btn-solid-dark btn-sm" type="submit">Save Check-In</button>
+          </form>
+          <div id="tracker-logs" style="margin-top: 16px"></div>
+        </div>
       </div>
     </section>
 
     <!-- COMMAND LAB & QUIZ -->
     <section id="view-commands" class="view" aria-label="Linux Command Lab and Quiz">
-      <div class="section-header" style="margin-top: 0">
-        <div>
-          <h2>Linux Command Lab</h2>
-          <p class="section-sub">Search, filter, copy, or click status badges to update mastery.</p>
-        </div>
-      </div>
-
-      <div class="toolbar">
-        <input class="search-input" type="search" id="cmd-search" placeholder="Search commands, descriptions, or notes..." />
-        <div class="filter-pills" id="cmd-filters">
-          <button class="pill-btn active" data-filter="all" type="button">All</button>
-          <button class="pill-btn" data-filter="learned" type="button">Learned</button>
-          <button class="pill-btn" data-filter="review" type="button">Needs Review</button>
-          <button class="pill-btn" data-filter="next" type="button">Up Next</button>
-        </div>
-      </div>
-
-      <div class="cmd-grid" id="cmd-grid"></div>
-
-      <div class="quiz-box">
+      <div class="wrap page-pad">
         <div class="section-header" style="margin-top: 0">
           <div>
-            <h2>Quick Re-Quiz (Key Review Items)</h2>
-            <p class="section-sub">Drill <code>cd ../..</code>, quitting <code>top</code>, <code>vi</code> save/exit, <code>~</code> shortcut, and <code>ls</code> vs <code>pwd</code>.</p>
-          </div>
-          <div style="display: flex; gap: 8px; align-items: center">
-            <span class="badge badge-neutral" id="quiz-live-score">0 / 5 answered</span>
-            <button class="btn-outline btn-sm" id="btn-reset-quiz" type="button">Retry Quiz</button>
+            <h2>Linux Command Lab</h2>
+            <p class="section-sub">Search, filter, copy, or click status badges to update mastery.</p>
           </div>
         </div>
-        <div id="quiz-container"></div>
+
+        <div class="toolbar">
+          <input class="search-input" type="search" id="cmd-search" placeholder="Search commands, descriptions, or notes..." />
+          <div class="filter-pills" id="cmd-filters">
+            <button class="pill-btn active" data-filter="all" type="button">All</button>
+            <button class="pill-btn" data-filter="learned" type="button">Learned</button>
+            <button class="pill-btn" data-filter="review" type="button">Needs Review</button>
+            <button class="pill-btn" data-filter="next" type="button">Up Next</button>
+          </div>
+        </div>
+
+        <div class="cmd-grid" id="cmd-grid"></div>
+
+        <div class="quiz-box">
+          <div class="section-header" style="margin-top: 0">
+            <div>
+              <h2>Quick Re-Quiz (Key Review Items)</h2>
+              <p class="section-sub">Drill <code>cd ../..</code>, quitting <code>top</code>, <code>vi</code> save/exit, <code>~</code> shortcut, and <code>ls</code> vs <code>pwd</code>.</p>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center">
+              <span class="badge badge-neutral" id="quiz-live-score">0 / 5 answered</span>
+              <button class="btn-outline btn-sm" id="btn-reset-quiz" type="button">Retry Quiz</button>
+            </div>
+          </div>
+          <div id="quiz-container"></div>
+        </div>
       </div>
     </section>
 
     <!-- PORTFOLIO / RESUME -->
     <section id="view-portfolio" class="view" aria-label="Portfolio and Resume">
-      <div class="section-header no-print" style="margin-top: 0">
-        <div>
-          <h2>Portfolio &amp; Resume</h2>
-          <p class="section-sub">Safe privacy defaults: phone omitted, client anonymized. Edit <code>data.js</code> anytime to customize.</p>
-        </div>
-        <button class="btn-solid-dark btn-sm" id="btn-print-resume" type="button">Print / Save PDF</button>
-      </div>
-
-      <div class="card">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap">
+      <div class="wrap page-pad">
+        <div class="section-header no-print" style="margin-top: 0">
           <div>
-            <h1 style="margin: 0 0 4px; font-size: 1.75rem" id="pf-name"></h1>
-            <div style="color: var(--blue); font-weight: 600; font-size: 0.95rem" id="pf-headline"></div>
-            <div style="color: var(--text-muted); font-size: 0.86rem; margin-top: 4px" id="pf-meta"></div>
+            <h2>Portfolio &amp; Resume</h2>
+            <p class="section-sub">Privacy-safe public version: phone, personal email, and client name are omitted.</p>
           </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap" class="no-print" id="pf-links"></div>
+          <button class="btn-solid-dark btn-sm" id="btn-print-resume" type="button">Print / Save PDF</button>
         </div>
-        <p style="color: var(--text-muted); margin: 14px 0 0" id="pf-summary"></p>
-      </div>
 
-      <div class="card">
-        <h3>Work Experience</h3>
-        <div id="pf-experience"></div>
-      </div>
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap">
+            <div>
+              <h1 style="margin: 0 0 4px; font-size: 1.75rem" id="pf-name"></h1>
+              <div style="color: var(--blue); font-weight: 600; font-size: 0.95rem" id="pf-headline"></div>
+              <div style="color: var(--text-muted); font-size: 0.86rem; margin-top: 4px" id="pf-meta"></div>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap" class="no-print" id="pf-links"></div>
+          </div>
+          <p style="color: var(--text-muted); margin: 14px 0 0" id="pf-summary"></p>
+        </div>
 
-      <div class="two-col" style="margin-top: 16px">
         <div class="card">
-          <h3>Technical Skills</h3>
-          <div id="pf-skills"></div>
+          <h3>Work Experience</h3>
+          <div id="pf-experience"></div>
         </div>
-        <div class="card">
-          <h3>Projects &amp; Portfolio Roadmap</h3>
-          <div id="pf-projects"></div>
-        </div>
-      </div>
 
-      <div class="two-col" style="margin-top: 16px">
-        <div class="card">
-          <h3>Education</h3>
-          <div id="pf-education"></div>
+        <div class="two-col" style="margin-top: 16px">
+          <div class="card">
+            <h3>Technical Skills</h3>
+            <div id="pf-skills"></div>
+          </div>
+          <div class="card">
+            <h3>Projects &amp; Portfolio Roadmap</h3>
+            <div id="pf-projects"></div>
+          </div>
         </div>
-        <div class="card">
-          <h3>Certifications &amp; Languages</h3>
-          <div id="pf-certs"></div>
-          <div style="margin-top: 12px; font-size: 0.84rem; color: var(--text-muted)" id="pf-languages"></div>
+
+        <div class="two-col" style="margin-top: 16px">
+          <div class="card">
+            <h3>Education</h3>
+            <div id="pf-education"></div>
+          </div>
+          <div class="card">
+            <h3>Certifications &amp; Languages</h3>
+            <div id="pf-certs"></div>
+            <div style="margin-top: 12px; font-size: 0.84rem; color: var(--text-muted)" id="pf-languages"></div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer no-print">
-    Private local build for <span id="footer-name">Nandyala Prashanth</span> · Zero external dependencies · State stored in browser <code>localStorage</code>
+  <!-- Rich Dark Mega-Footer -->
+  <footer class="mega-footer no-print">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h4>Learn</h4>
+          <ul>
+            <li><button type="button" class="footer-link" data-jump="tracker">7-Stage Roadmap</button></li>
+            <li><button type="button" class="footer-link" data-jump="commands">Linux Command Lab</button></li>
+            <li><button type="button" class="footer-link" data-jump="commands">Quick Re-Quiz</button></li>
+            <li><button type="button" class="footer-link" id="footer-daily-jump">Daily Learning %</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Portfolio</h4>
+          <ul>
+            <li><button type="button" class="footer-link" data-jump="overview">Overview</button></li>
+            <li><button type="button" class="footer-link" data-jump="portfolio">Work Experience</button></li>
+            <li><button type="button" class="footer-link" data-jump="portfolio">Technical Skills</button></li>
+            <li><button type="button" class="footer-link" id="footer-print-btn">Print / Save Resume PDF</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Target Stack</h4>
+          <ul>
+            <li><span>Linux, Networking &amp; Git</span></li>
+            <li><span>Bash &amp; Python Automation</span></li>
+            <li><span>Docker &amp; GitHub Actions</span></li>
+            <li><span>AWS, Terraform &amp; Kubernetes</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://github.com/prashanthdevlab-hub" target="_blank" rel="noreferrer">GitHub Profile</a></li>
+            <li><a href="https://www.linkedin.com/in/prashanthnandyala-a6b725181" target="_blank" rel="noreferrer">LinkedIn Profile</a></li>
+            <li><button type="button" class="footer-link" id="footer-export-btn">Export Markdown Snapshot</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 <span id="footer-name">Nandyala Prashanth</span> · Original static portfolio &amp; learning tracker (zero external dependencies or tracking).</div>
+        <div class="mono" style="font-size: 0.75rem; color: #9ca3af">Hosted on GitHub Pages · localStorage progress</div>
+      </div>
+    </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

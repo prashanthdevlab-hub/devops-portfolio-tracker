@@ -46,6 +46,7 @@
   let state = loadState();
   let cmdFilter = "all";
   let cmdSearch = "";
+  let catalogCat = "all";
   let quizAnswers = {};
 
   function saveState() {
@@ -204,6 +205,11 @@
     if (utilLinux) utilLinux.textContent = `Linux: ${cmdPoolPct}%`;
     if (utilQuiz) utilQuiz.textContent = quizInfo ? `Quiz: ${DATA.metrics.latestQuizLabel} (${quizInfo.pct}%)` : `Quiz: ${DATA.metrics.latestQuizLabel}`;
 
+    const promoQuiz = document.getElementById("promo-quiz");
+    const promoStage = document.getElementById("promo-stage");
+    if (promoQuiz) promoQuiz.textContent = quizInfo ? `${DATA.metrics.latestQuizLabel} (${quizInfo.pct}%) on Total Mastery Quiz` : DATA.metrics.latestQuizLabel;
+    if (promoStage) promoStage.textContent = `Stage 1A Linux · ${p.learnedCmds} / ${DATA.commands.length} cmds (${cmdPoolPct}%)`;
+
     const nextEl = document.getElementById("overview-next");
     nextEl.innerHTML = p.nextCmds.length
       ? p.nextCmds.map((c) => `<span class="tag mono">${esc(c.cmd)}</span>`).join("")
@@ -225,6 +231,8 @@
 
     const dayLabel = activeDay.date === today ? `Today (${activeDay.date})` : `Latest study day (${activeDay.date})`;
     document.getElementById("daily-subtitle").textContent = `${dayLabel} · Updates live as you mark commands learned, check off roadmap tasks, or log sessions.`;
+    const promoDaily = document.getElementById("promo-daily");
+    if (promoDaily) promoDaily.textContent = `${activeDay.goalPctRaw}% of goal on ${activeDay.date} (${activeDay.itemsLearned} / ${activeDay.goal} items)`;
 
     const quizPct = activeDay.quiz ? activeDay.quiz.pct : 0;
     const quizDetail = activeDay.quiz ? `${activeDay.quiz.num} / ${activeDay.quiz.den} (quiz score)` : "No quiz logged for this day";
@@ -289,6 +297,55 @@
       .join("");
   }
 
+  function renderCatalog() {
+    const rail = document.getElementById("catalog-rail");
+    const grid = document.getElementById("catalog-grid");
+    if (!rail || !grid || !Array.isArray(DATA.catalog)) return;
+
+    rail.innerHTML = DATA.catalog
+      .map(
+        (cat) =>
+          `<button type="button" class="rail-btn ${cat.id === catalogCat ? "active" : ""}" data-cat="${esc(cat.id)}" role="tab" aria-selected="${cat.id === catalogCat}">${esc(cat.label)}</button>`
+      )
+      .join("");
+
+    const active = DATA.catalog.find((c) => c.id === catalogCat) || DATA.catalog[0];
+    grid.innerHTML = active.items
+      .map((item) => {
+        const badgeCls =
+          item.tone === "learned" ? "badge-learned" : item.tone === "review" ? "badge-review" : "badge-next";
+        return `
+        <article class="service-card">
+          <div class="service-top">
+            <span class="service-tag">${esc(item.tag)}</span>
+            <span class="badge ${badgeCls}">${esc(item.badge)}</span>
+          </div>
+          <h3>${esc(item.title)}</h3>
+          <p>${esc(item.desc)}</p>
+          <button type="button" class="service-link" data-jump="${esc(item.jump)}">${esc(item.actionLabel)} →</button>
+        </article>`;
+      })
+      .join("");
+  }
+
+  function renderCases() {
+    const el = document.getElementById("overview-cases");
+    if (!el) return;
+    el.innerHTML = DATA.projects
+      .map(
+        (pr) => `
+      <article class="case-card">
+        <div class="role-head">
+          <h3>${esc(pr.title)}</h3>
+          <span class="badge ${pr.status.startsWith("Completed") ? "badge-learned" : "badge-next"}">${esc(pr.status)}</span>
+        </div>
+        <p>${esc(pr.description)}</p>
+        <div class="tag-list">${pr.stack.map((st) => `<span class="tag mono" style="font-size:0.74rem">${esc(st)}</span>`).join("")}</div>
+      </article>`
+      )
+      .join("");
+  }
+
   function renderOverview() {
     document.getElementById("brand-name").textContent = "prashanth";
     document.getElementById("hero-summary").textContent = DATA.profile.summary;
@@ -298,6 +355,8 @@
       .map((item) => `<li>${esc(item)}</li>`)
       .join("");
     renderLogsInto("overview-logs", 3);
+    renderCatalog();
+    renderCases();
     renderStats();
   }
 
@@ -440,12 +499,12 @@
     const p = DATA.profile;
     document.getElementById("pf-name").textContent = p.name;
     document.getElementById("pf-headline").textContent = `${p.headline} · ${p.targetRole}`;
-    document.getElementById("pf-meta").textContent = `${p.location} · ${p.experienceYears} experience · ${p.email}`;
+    document.getElementById("pf-meta").textContent = `${p.location} · ${p.experienceYears} experience${p.email ? ` · ${p.email}` : ""}`;
     document.getElementById("pf-summary").textContent = p.summary;
     document.getElementById("pf-links").innerHTML = `
-      <a class="btn btn-sm" href="${esc(p.linkedin)}" target="_blank" rel="noreferrer">LinkedIn</a>
-      <a class="btn btn-sm" href="${esc(p.github)}" target="_blank" rel="noreferrer">GitHub</a>
-      <a class="btn btn-sm" href="mailto:${esc(p.email)}">Email</a>
+      <a class="btn-outline btn-sm" href="${esc(p.linkedin)}" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a class="btn-outline btn-sm" href="${esc(p.github)}" target="_blank" rel="noreferrer">GitHub</a>
+      ${p.email ? `<a class="btn-outline btn-sm" href="mailto:${esc(p.email)}">Email</a>` : ""}
     `;
 
     document.getElementById("pf-experience").innerHTML = DATA.experience
@@ -570,9 +629,50 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    document.querySelectorAll("[data-jump]").forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.jump));
+    document.addEventListener("click", (e) => {
+      const jump = e.target.closest("[data-jump]");
+      if (jump) {
+        switchTab(jump.dataset.jump);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      const catBtn = e.target.closest("[data-cat]");
+      if (catBtn) {
+        catalogCat = catBtn.dataset.cat;
+        renderCatalog();
+      }
     });
+
+    const promoDailyBtn = document.getElementById("promo-daily-btn");
+    if (promoDailyBtn) {
+      promoDailyBtn.addEventListener("click", () => {
+        switchTab("overview");
+        const el = document.getElementById("daily-section");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    const footerDaily = document.getElementById("footer-daily-jump");
+    if (footerDaily) {
+      footerDaily.addEventListener("click", () => {
+        switchTab("overview");
+        const el = document.getElementById("daily-section");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    const footerPrint = document.getElementById("footer-print-btn");
+    if (footerPrint) {
+      footerPrint.addEventListener("click", () => {
+        switchTab("portfolio");
+        setTimeout(() => window.print(), 100);
+      });
+    }
+
+    const footerExport = document.getElementById("footer-export-btn");
+    if (footerExport) {
+      footerExport.addEventListener("click", exportMarkdown);
+    }
 
     document.getElementById("btn-theme").addEventListener("click", () => {
       state.theme = state.theme === "light" ? "dark" : "light";

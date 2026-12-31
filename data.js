@@ -9,7 +9,7 @@ window.SITE_DATA = {
     headline: "App Ops & DevOps Tooling Engineer",
     targetRole: "Transitioning into Cloud / Platform / DevOps Engineering",
     location: "Hyderabad, India",
-    email: "prashanth.devlab@gmail.com",
+    email: "",
     linkedin: "https://www.linkedin.com/in/prashanthnandyala-a6b725181",
     github: "https://github.com/prashanthdevlab-hub",
     experienceYears: "4.5 yrs",
@@ -137,6 +137,57 @@ window.SITE_DATA = {
   certifications: [
     { name: "Learning GitHub", status: "Completed" },
     { name: "HashiCorp Terraform Associate OR GitHub Actions (GH-200)", status: "Target" }
+  ],
+
+  catalog: [
+    {
+      id: "all",
+      label: "All Domains",
+      items: [
+        { tag: "Source Control", badge: "Production", tone: "learned", title: "GitHub Enterprise (EMU)", desc: "Organization governance, repository RBAC, naming conventions, and SDLC approval gates.", actionLabel: "View experience", jump: "portfolio" },
+        { tag: "Artifacts", badge: "Production", tone: "learned", title: "JFrog Artifactory & Xray", desc: "Local/remote/virtual repos (PyPI, Docker, Helm, npm), GAR remote proxy, and automated security scans.", actionLabel: "View case study", jump: "portfolio" },
+        { tag: "CI/CD", badge: "Production", tone: "learned", title: "GitHub Actions & Octopus", desc: "End-to-end 401/404 build troubleshooting, Twine uploads, and shared Octopus space governance.", actionLabel: "Open roadmap", jump: "tracker" },
+        { tag: "Linux", badge: "61% · Active", tone: "review", title: "Linux CLI & Shell Scripts", desc: "WSL Ubuntu hands-on labs: navigation, df -h, nproc, vim (:wq/:q!), chmod +x, and script execution.", actionLabel: "Open Command Lab", jump: "commands" },
+        { tag: "Cloud & IaC", badge: "Planned · Stage 5–6", tone: "next", title: "AWS Core & Terraform", desc: "Upcoming build: VPC, IAM with GitHub OIDC, S3 remote state with locking, and reusable modules.", actionLabel: "Track progress", jump: "tracker" },
+        { tag: "Containers", badge: "Planned · Stage 3 & 7", tone: "next", title: "Docker, EKS & Helm", desc: "Multi-stage non-root Dockerfiles, Trivy scans, kind/EKS deployments, probes, and Helm rollbacks.", actionLabel: "Track progress", jump: "tracker" }
+      ]
+    },
+    {
+      id: "identity",
+      label: "Identity & Security",
+      items: [
+        { tag: "SSO & Provisioning", badge: "Production", tone: "learned", title: "Okta, Active Directory & SCIM", desc: "Group synchronization, user onboarding, and stalled AD service-account escalation analysis.", actionLabel: "View experience", jump: "portfolio" },
+        { tag: "Supply Chain", badge: "Production", tone: "learned", title: "Xray & SonarQube", desc: "Automated Docker proxy scanning and safe decommissioning with written owner approvals.", actionLabel: "View case study", jump: "portfolio" },
+        { tag: "Secrets", badge: "Supported", tone: "next", title: "Azure Key Vault & OIDC", desc: "Secrets management fundamentals and transition toward keyless CI/CD cloud authentication.", actionLabel: "Open roadmap", jump: "tracker" }
+      ]
+    },
+    {
+      id: "cicd",
+      label: "CI/CD & Artifacts",
+      items: [
+        { tag: "Pipelines", badge: "Production", tone: "learned", title: "GitHub Actions Debugging", desc: "Root-cause fixes for missing virtual-repo deploy targets, wrong repo keys, expired tokens, and encoding.", actionLabel: "View experience", jump: "portfolio" },
+        { tag: "Releases", badge: "Production", tone: "learned", title: "Octopus Deploy Spaces", desc: "Space access verification and multi-org reuse across enterprise engineering teams.", actionLabel: "View experience", jump: "portfolio" },
+        { tag: "Registries", badge: "Production", tone: "learned", title: "Docker / PyPI / Helm / npm", desc: "Managing shared artifact repositories and Google Artifact Registry proxy caching.", actionLabel: "View case study", jump: "portfolio" }
+      ]
+    },
+    {
+      id: "cloud",
+      label: "Cloud & IaC",
+      items: [
+        { tag: "Kubernetes", badge: "Supporting", tone: "next", title: "AWS EKS Onboarding", desc: "Onboarded organizations onto a common AWS EKS pipeline setup; expanding into hands-on kubectl.", actionLabel: "Open roadmap", jump: "tracker" },
+        { tag: "IaC", badge: "Learning", tone: "review", title: "Terraform Foundations", desc: "Moving from working knowledge to modules, remote state backends, and PR-driven plan workflows.", actionLabel: "Open roadmap", jump: "tracker" },
+        { tag: "Observability", badge: "Planned · Stage 7", tone: "next", title: "Metrics, Logs & Alerts", desc: "Prometheus/Grafana or CloudWatch dashboards, Golden Signals, and incident debugging drills.", actionLabel: "Open roadmap", jump: "tracker" }
+      ]
+    },
+    {
+      id: "scripting",
+      label: "Linux & Automation",
+      items: [
+        { tag: "Operating System", badge: "61% · Active", tone: "review", title: "WSL Ubuntu & Vim", desc: "Daily terminal practice resolving E492/E212, script permissions, and system diagnostics.", actionLabel: "Open Command Lab", jump: "commands" },
+        { tag: "Automation", badge: "Active", tone: "learned", title: "Python Tooling", desc: "Built a local-only laptop usage dashboard with zero external data sharing; adding REST API scripts.", actionLabel: "View projects", jump: "portfolio" },
+        { tag: "Service Ops", badge: "Production", tone: "learned", title: "ServiceNow, Postman & n8n", desc: "Cross-team incident/request resolution, API testing, and developer tool access workflows.", actionLabel: "View experience", jump: "portfolio" }
+      ]
+    }
   ],
 
   roadmap: [
